@@ -67,6 +67,12 @@
       <button type="button" class="c-u4" data-d="esfera"><span>Unidad 4</span><b>Energía de una esfera</b></button>
       <button type="button" class="c-u5" data-d="capacitor"><span>Unidad 5</span><b>Energía del condensador</b></button>
       <button type="button" class="c-u6" data-d="rc"><span>Unidad 6</span><b>Carga del circuito RC</b></button>
+      <button type="button" class="c-u7" data-d="hilo"><span>Unidad 7</span><b>B de un hilo con corriente</b></button>
+      <button type="button" class="c-u8" data-d="barra-movil"><span>Unidad 8</span><b>fem de una barra móvil</b></button>
+      <button type="button" class="c-u9" data-d="toroide"><span>Unidad 9</span><b>Inductancia del toroide</b></button>
+      <button type="button" class="c-u10" data-d="oscilaciones"><span>Unidad 10</span><b>Oscilación RLC</b></button>
+      <button type="button" class="c-u11" data-d="impedancia"><span>Unidad 11</span><b>Impedancia y resonancia</b></button>
+      <button type="button" class="c-u13" data-d="ondas"><span>Unidad 13</span><b>La luz es una onda EM</b></button>
     </div>
 
     <!-- ============ HILO FINITO ============ -->
@@ -290,6 +296,219 @@
         <div class="nota alerta"><b>Errores comunes</b><ul>
           <li>Signos al recorrer la malla: revisa el criterio de la figura 6.1.</li>
           <li>Pensar que una R pequeña ahorra energía: solo carga más rápido.</li></ul></div>
+      </div>
+    </article>
+
+    <!-- ============ HILO CON CORRIENTE ============ -->
+    <article class="tarjeta demo c-u7" id="hilo" hidden>
+      <div class="demo-cab"><div><span class="chip-u">Biot–Savart y Ampère</span>
+        <h2>Campo magnético de un hilo infinito</h2>
+        <p>Un hilo recto y muy largo lleva una corriente \(I\). Buscamos \(B\) a distancia \(r\) por los dos caminos:
+          el largo y el corto.</p></div></div>
+      <div class="formula-grande">\(\displaystyle B=\frac{\mu_0I}{2\pi r}\)<small>Resultado</small></div>
+      <ol class="pasos">
+        <li class="paso"><h3>Cortar el hilo en trocitos</h3>
+          <p>El hilo va sobre el eje \(z\). Un trocito \(dz'\,\hat k\) está a altura \(z'\), y el punto P a distancia
+            \(r\) del hilo. La separación entre ambos es \(\sqrt{r^2+z'^2}\).</p></li>
+        <li class="paso"><h3>Ver hacia dónde apunta cada aporte</h3>
+          <p>El producto \(d\vec l\times(\vec r-\vec r_s)\) siempre apunta en la dirección \(\hat e_\theta\), que rodea al
+            hilo, y mide \(r\,dz'\). Como todos apuntan igual, se suman como números:</p>
+          \[dB=\frac{\mu_0I}{4\pi}\,\frac{r\,dz'}{(r^2+z'^2)^{3/2}}\]</li>
+        <li class="paso"><h3>Integrar todo el hilo</h3>
+          \[B=\frac{\mu_0I\,r}{4\pi}\int_{-\infty}^{\infty}\frac{dz'}{(r^2+z'^2)^{3/2}}=\frac{\mu_0I\,r}{4\pi}\cdot\frac{2}{r^2}\]
+          \[\boxed{B=\frac{\mu_0I}{2\pi r}}\]</li>
+        <li class="paso"><h3>El camino corto: Ampère</h3>
+          <p>Por simetría, \(B\) vale lo mismo en toda una circunferencia de radio \(r\) y es tangente a ella. Entonces
+            sale de la integral:</p>
+          \[\oint\vec B\cdot d\vec l=B\,(2\pi r)=\mu_0I\quad\Rightarrow\quad B=\frac{\mu_0I}{2\pi r}\]</li>
+        <li class="paso"><h3>Comprobar con números</h3>
+          <p>Con \(I=10\) A y \(r=1\) cm: \(B=\dfrac{4\pi\times10^{-7}\cdot10}{2\pi\cdot0{,}01}=2\times10^{-4}\) T, unas
+            cuatro veces el campo de la Tierra. Por eso Oersted pudo mover una brújula.</p></li>
+      </ol>
+      <div class="cajas final">
+        <p class="nota idea"><b>Lo que te llevas:</b> Ampère es a \(\vec B\) lo que Gauss es a \(\vec E\): con simetría,
+          una integral se vuelve una multiplicación.</p>
+        <div class="nota alerta"><b>Errores comunes</b><ul>
+          <li>Usar Ampère con un hilo corto: ahí no hay simetría y hay que integrar.</li>
+          <li>Dibujar \(\vec B\) saliendo del hilo: da vueltas a su alrededor.</li></ul></div>
+      </div>
+    </article>
+
+    <!-- ============ BARRA MÓVIL ============ -->
+    <article class="tarjeta demo c-u8" id="barra-movil" hidden>
+      <div class="demo-cab"><div><span class="chip-u">Faraday y Lorentz</span>
+        <h2>La fem de una barra que se mueve</h2>
+        <p>Una barra de largo \(L\) se desliza con velocidad \(v\) sobre dos rieles, en un campo \(\vec B\)
+          perpendicular. Dos razonamientos distintos dan el mismo resultado.</p></div></div>
+      <div class="formula-grande">\(\displaystyle \varepsilon=BLv\)<small>Resultado</small></div>
+      <ol class="pasos">
+        <li class="paso"><h3>Primer camino: fuerzas sobre las cargas</h3>
+          <p>Las cargas de la barra viajan con ella, así que sienten \(F_m=qvB\) a lo largo de la barra. Las positivas
+            se acumulan en un extremo y las negativas en el otro.</p></li>
+        <li class="paso"><h3>Equilibrio</h3>
+          <p>Esa separación crea un campo \(E\) que se opone. La acumulación termina cuando las fuerzas se igualan:</p>
+          \[qE=qvB\;\Rightarrow\;E=vB\;\Rightarrow\;\Delta V=EL=BLv\]</li>
+        <li class="paso"><h3>Segundo camino: el flujo</h3>
+          <p>La barra y los rieles encierran un área \(Lx\), que crece al avanzar la barra:</p>
+          \[\phi_B=BLx\;\Rightarrow\;|\varepsilon|=\frac{d\phi_B}{dt}=BL\frac{dx}{dt}\]
+          \[\boxed{\varepsilon=BLv}\]</li>
+        <li class="paso"><h3>El sentido: ley de Lenz</h3>
+          <p>El flujo crece, así que la corriente inducida crea un campo contrario. Al pasar por la barra, esa
+            corriente \(i=BLv/R\) siente una fuerza que la <b>frena</b>:</p>
+          \[F_m=iLB=\frac{B^2L^2v}{R}\]</li>
+        <li class="paso"><h3>Revisar la energía</h3>
+          <p>Para mantener \(v\) constante hay que empujar con esa misma fuerza. La potencia que entregas es igual al
+            calor en la resistencia, ni más ni menos:</p>
+          \[Fv=\frac{B^2L^2v^2}{R}=\frac{\varepsilon^2}{R}=Ri^2\]</li>
+      </ol>
+      <div class="cajas final">
+        <p class="nota idea"><b>Pruébalo:</b> en el <a href="simuladores.html#induccion">simulador de inducción</a> duplica
+          \(v\) y mira qué pasa con la fem y con la potencia.</p>
+        <div class="nota alerta"><b>Errores comunes</b><ul>
+          <li>Pensar que hay fem aunque la barra esté quieta: sin cambio de flujo no hay nada.</li>
+          <li>Olvidar que la potencia crece con \(v^2\), no con \(v\).</li></ul></div>
+      </div>
+    </article>
+
+    <!-- ============ TOROIDE ============ -->
+    <article class="tarjeta demo c-u9" id="toroide" hidden>
+      <div class="demo-cab"><div><span class="chip-u">Ampère + flujo</span>
+        <h2>Inductancia de un toroide rectangular</h2>
+        <p>Un toroide de \(N\) vueltas, radio interior \(a\), exterior \(b\) y altura \(h\). Es el problema S5P5 del
+          curso.</p></div></div>
+      <div class="formula-grande">\(\displaystyle L=\frac{\mu_0N^2h}{2\pi}\ln\frac ba\)<small>Resultado</small></div>
+      <ol class="pasos">
+        <li class="paso"><h3>El campo dentro, con Ampère</h3>
+          <p>Una circunferencia de radio \(r\) entre \(a\) y \(b\) encierra las \(N\) vueltas, cada una con corriente
+            \(I\):</p>
+          \[B\,(2\pi r)=\mu_0NI\;\Rightarrow\;B(r)=\frac{\mu_0NI}{2\pi r}\]</li>
+        <li class="paso"><h3>El flujo por una tira</h3>
+          <p>\(B\) cambia con \(r\), así que no basta con multiplicar por el área. Tomamos una tira de ancho \(dr\) y
+            altura \(h\), donde \(B\) es casi constante:</p>
+          \[d\phi=B(r)\,h\,dr=\frac{\mu_0NIh}{2\pi}\,\frac{dr}{r}\]</li>
+        <li class="paso"><h3>Sumar las tiras</h3>
+          \[\phi_B=\frac{\mu_0NIh}{2\pi}\int_a^b\frac{dr}{r}=\frac{\mu_0NIh}{2\pi}\ln\frac ba\]</li>
+        <li class="paso"><h3>Aplicar la definición</h3>
+          <p>Ese flujo atraviesa cada una de las \(N\) vueltas:</p>
+          \[L=\frac{N\phi_B}{I}\quad\Rightarrow\quad\boxed{L=\frac{\mu_0N^2h}{2\pi}\ln\frac ba}\]
+          <p>La corriente se cancela: \(L\) solo depende de la geometría.</p></li>
+        <li class="paso"><h3>Comprobar un límite</h3>
+          <p>Si el toroide es delgado, \(b=a+\delta\) con \(\delta\ll a\), entonces \(\ln(b/a)\approx\delta/a\) y queda
+            \(L\approx\mu_0N^2(h\delta)/(2\pi a)=\mu_0N^2A/l\): la fórmula del solenoide de largo \(l=2\pi a\).</p></li>
+      </ol>
+      <div class="cajas final">
+        <p class="nota idea"><b>Lo que te llevas:</b> la receta siempre es \(I\to B\to\phi\to L\). Al final la corriente
+          debe cancelarse; si no, hay un error.</p>
+        <div class="nota alerta"><b>Errores comunes</b><ul>
+          <li>Olvidar una de las dos \(N\): una viene del campo y la otra de las vueltas que lo reciben.</li>
+          <li>Usar \(B\) constante en toda la sección.</li></ul></div>
+      </div>
+    </article>
+
+    <!-- ============ OSCILACIONES ============ -->
+    <article class="tarjeta demo c-u10" id="oscilaciones" hidden>
+      <div class="demo-cab"><div><span class="chip-u">Kirchhoff + ecuación diferencial</span>
+        <h2>De Kirchhoff a la oscilación amortiguada</h2>
+        <p>Un condensador cargado con \(Q\) se conecta a una bobina \(L\) y una resistencia \(R\). ¿Cómo cambia su
+          carga con el tiempo?</p></div></div>
+      <div class="formula-grande">\(\displaystyle \omega=\sqrt{\frac1{LC}-\frac{R^2}{4L^2}}\)<small>Resultado</small></div>
+      <ol class="pasos">
+        <li class="paso"><h3>Recorrer la malla</h3>
+          <p>La suma de voltajes es cero. Con \(i=\dot q\):</p>
+          \[-\frac qC-L\frac{di}{dt}-Ri=0\;\Rightarrow\;\ddot q+\frac RL\,\dot q+\frac1{LC}\,q=0\]</li>
+        <li class="paso"><h3>Reconocer la ecuación</h3>
+          <p>Es la misma de una masa con resorte y rozamiento, \(\ddot x+\frac bm\dot x+\frac km x=0\), cambiando
+            \(m\to L\), \(b\to R\) y \(k\to1/C\). Su solución ya se conoce.</p></li>
+        <li class="paso"><h3>Probar una exponencial</h3>
+          <p>Con \(q=e^{st}\) queda una ecuación de segundo grado:</p>
+          \[s^2+\frac RLs+\frac1{LC}=0\;\Rightarrow\;s=-\frac{R}{2L}\pm\sqrt{\frac{R^2}{4L^2}-\frac1{LC}}\]</li>
+        <li class="paso"><h3>Mirar el signo de la raíz</h3>
+          <p>Si lo de adentro es <b>negativo</b>, \(s\) es compleja y el circuito oscila con una amplitud que se apaga:</p>
+          \[q(t)=A\,e^{-Rt/2L}\,\mathrm{sen}(\omega t+\varphi),\qquad\boxed{\omega=\sqrt{\frac1{LC}-\frac{R^2}{4L^2}}}\]
+          <p>Si es <b>cero</b>, el amortiguamiento es crítico. Si es <b>positivo</b>, vuelve a cero sin oscilar.</p></li>
+        <li class="paso"><h3>La resistencia crítica</h3>
+          <p>La frontera está donde la raíz se anula:</p>
+          \[R_c=2\sqrt{\frac LC}\]
+          <p>Con \(L=8\) mH y \(C=45\) µF (problema S6P8) sale \(R_c\approx26{,}7\ \Omega\). Como \(R=10\ \Omega\), ese
+            circuito oscila.</p></li>
+      </ol>
+      <div class="cajas final">
+        <p class="nota idea"><b>Pruébalo:</b> en el <a href="simuladores.html#rlc">simulador RLC</a> sube \(R\) poco a poco
+          hasta que la carga deje de cruzar el cero.</p>
+        <div class="nota alerta"><b>Errores comunes</b><ul>
+          <li>Decir que la resistencia solo baja la amplitud: también baja un poco la frecuencia.</li>
+          <li>Olvidar el 2 de \(R/2L\).</li></ul></div>
+      </div>
+    </article>
+
+    <!-- ============ IMPEDANCIA ============ -->
+    <article class="tarjeta demo c-u11" id="impedancia" hidden>
+      <div class="demo-cab"><div><span class="chip-u">Fasores</span>
+        <h2>Impedancia y resonancia de un RLC</h2>
+        <p>Una fuente alterna alimenta una resistencia, una bobina y un condensador en serie. Buscamos la corriente y la
+          frecuencia que la hace máxima.</p></div></div>
+      <div class="formula-grande">\(\displaystyle Z=\sqrt{R^2+\Big(\omega L-\frac1{\omega C}\Big)^2}\)<small>Resultado</small></div>
+      <ol class="pasos">
+        <li class="paso"><h3>Una corriente, tres voltajes</h3>
+          <p>En serie la corriente es la misma, \(i=I_M\,\mathrm{sen}\,\omega t\). El voltaje de \(R\) va en fase con ella,
+            el de \(L\) se adelanta 90° y el de \(C\) se atrasa 90°.</p></li>
+        <li class="paso"><h3>Dibujar los fasores</h3>
+          <p>Cada voltaje es una flecha: \(V_R=RI_M\) hacia la derecha, \(V_L=\omega L\,I_M\) hacia arriba y
+            \(V_C=I_M/\omega C\) hacia abajo. Los dos últimos están en la misma recta, así que se restan.</p></li>
+        <li class="paso"><h3>Pitágoras</h3>
+          \[V_M^2=V_R^2+(V_L-V_C)^2=I_M^2\left[R^2+(X_L-X_C)^2\right]\]
+          \[\boxed{Z=\frac{V_M}{I_M}=\sqrt{R^2+(X_L-X_C)^2}}\qquad\tan\phi=\frac{X_L-X_C}{R}\]</li>
+        <li class="paso"><h3>La resonancia</h3>
+          <p>\(I_M=V_M/Z\) es máxima cuando \(Z\) es mínima, o sea cuando \(X_L=X_C\):</p>
+          \[\omega L=\frac1{\omega C}\;\Rightarrow\;\omega_{res}=\frac1{\sqrt{LC}}\]
+          <p>Ahí \(Z=R\) y \(\phi=0\): el circuito se comporta como una resistencia pura.</p></li>
+        <li class="paso"><h3>El ancho del pico</h3>
+          <p>La potencia baja a la mitad cuando \(|X_L-X_C|=R\). Al resolver las dos frecuencias y restarlas:</p>
+          \[\Delta\omega=\omega_2-\omega_1=\frac RL\;\Rightarrow\;Q_0=\frac{\omega_{res}}{\Delta\omega}=\frac{\omega_{res}L}{R}\]</li>
+      </ol>
+      <div class="cajas final">
+        <p class="nota idea"><b>Lo que te llevas:</b> sintonizar una radio es esto mismo: cambias \(C\) hasta que la
+          resonancia coincide con la emisora.</p>
+        <div class="nota alerta"><b>Errores comunes</b><ul>
+          <li>Sumar \(R+X_L+X_C\) directamente.</li>
+          <li>Confundir \(\omega\) (rad/s) con \(f\) (Hz): \(\omega=2\pi f\).</li></ul></div>
+      </div>
+    </article>
+
+    <!-- ============ ONDAS ============ -->
+    <article class="tarjeta demo c-u13" id="ondas" hidden>
+      <div class="demo-cab"><div><span class="chip-u">Ecuaciones de Maxwell</span>
+        <h2>Por qué la luz es una onda electromagnética</h2>
+        <p>En el vacío, sin cargas ni corrientes, las ecuaciones de Maxwell predicen ondas y hasta dicen a qué velocidad
+          viajan.</p></div></div>
+      <div class="formula-grande">\(\displaystyle c=\frac1{\sqrt{\varepsilon_0\mu_0}}\)<small>Resultado</small></div>
+      <ol class="pasos">
+        <li class="paso"><h3>Maxwell en el vacío</h3>
+          <p>Sin cargas ni corrientes quedan dos ecuaciones que conectan los campos. Para
+            \(\vec E=E(x,t)\,\hat j\) y \(\vec B=B(x,t)\,\hat k\) se reducen a:</p>
+          \[\frac{\partial E}{\partial x}=-\frac{\partial B}{\partial t}\qquad
+            -\frac{\partial B}{\partial x}=\varepsilon_0\mu_0\frac{\partial E}{\partial t}\]</li>
+        <li class="paso"><h3>Derivar otra vez</h3>
+          <p>Derivamos la primera respecto a \(x\) y cambiamos el orden de las derivadas:</p>
+          \[\frac{\partial^2E}{\partial x^2}=-\frac{\partial}{\partial t}\left(\frac{\partial B}{\partial x}\right)\]</li>
+        <li class="paso"><h3>Sustituir la segunda</h3>
+          \[\frac{\partial^2E}{\partial x^2}=\varepsilon_0\mu_0\,\frac{\partial^2E}{\partial t^2}\]
+          <p>Es la ecuación de una onda, \(\partial_x^2E=\frac1{c^2}\partial_t^2E\), con</p>
+          \[\boxed{c=\frac1{\sqrt{\varepsilon_0\mu_0}}}\]</li>
+        <li class="paso"><h3>Poner los números</h3>
+          \[c=\frac{1}{\sqrt{(8{,}854\times10^{-12})(4\pi\times10^{-7})}}\approx3{,}00\times10^8\ \text{m/s}\]
+          <p>Es la velocidad de la luz, calculada solo con constantes eléctricas y magnéticas.</p></li>
+        <li class="paso"><h3>La relación entre E y B</h3>
+          <p>Con \(E=E_m\,\mathrm{sen}(kx-\omega t)\) y \(B=B_m\,\mathrm{sen}(kx-\omega t)\), la primera ecuación da
+            \(kE_m=\omega B_m\), es decir:</p>
+          \[\frac{E_m}{B_m}=\frac\omega k=c\]</li>
+      </ol>
+      <div class="cajas final">
+        <p class="nota idea"><b>Lo que te llevas:</b> sin el término que agregó Maxwell (la corriente de desplazamiento)
+          el paso 1 no tendría segunda ecuación, y no habría ondas.</p>
+        <div class="nota alerta"><b>Errores comunes</b><ul>
+          <li>Creer que \(\vec E\) y \(\vec B\) están desfasados: en el vacío van en fase.</li>
+          <li>Pensar que la onda necesita un medio para viajar.</li></ul></div>
       </div>
     </article>
 

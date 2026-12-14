@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Teoría · Campo y Corriente</title>
-<meta name="description" content="Las seis unidades de electrostática y circuitos DC: fórmula clave, temas, figuras y notas.">
+<meta name="description" content="Las trece unidades de Física II, de la carga eléctrica a las ecuaciones de Maxwell: fórmula clave, temas, figuras y notas.">
 <script>try{var t=localStorage.getItem("cc-tema");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
@@ -15,10 +15,10 @@
 <script defer src="assets/comun.js"></script>
 <style>
 .cuerpo{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:20px}
-.rail{position:sticky;top:84px;padding:14px}
+.rail{position:sticky;top:84px;padding:14px;max-height:calc(100vh - 100px);overflow-y:auto}
 .rail h2{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:4px 8px 8px}
 .rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.rail a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;text-decoration:none;
+.rail a{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:10px;text-decoration:none;
   color:var(--ink2);font-weight:600;font-size:.92rem}
 .rail a i{font-style:normal;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
   font-size:.78rem;font-weight:800;background:var(--u-sv);color:var(--u);flex:none}
@@ -36,8 +36,8 @@
 .explica p{max-width:75ch}
 .enlaces{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px;border-top:1px dashed var(--line);padding-top:16px}
 @media (max-width:900px){
-  .cuerpo{grid-template-columns:1fr;gap:16px}
-  .rail{position:static}
+  .cuerpo{grid-template-columns:minmax(0,1fr);gap:16px}
+  .rail{position:static;max-height:none}
   .rail ol{flex-direction:row;flex-wrap:wrap}
   .unidad{padding:18px}
   .u-cab h2{font-size:1.4rem}
@@ -52,7 +52,7 @@
   <section class="heroe" style="padding-bottom:18px">
     <div class="env">
       <span class="ceja">Teoría</span>
-      <h1>Las seis unidades, <span>explicadas sin vueltas</span></h1>
+      <h1>Las trece unidades, <span>explicadas sin vueltas</span></h1>
       <p class="lead">Cada unidad empieza con la fórmula que más vas a usar, luego la idea física,
         las figuras y un enlace directo a su demostración, simulador y problemas.</p>
     </div>
@@ -68,6 +68,13 @@
         <li class="c-u4"><a href="#u4"><i>4</i>Potencial</a></li>
         <li class="c-u5"><a href="#u5"><i>5</i>Condensadores</a></li>
         <li class="c-u6"><a href="#u6"><i>6</i>Circuitos</a></li>
+        <li class="c-u7"><a href="#u7"><i>7</i>Campo magnético</a></li>
+        <li class="c-u8"><a href="#u8"><i>8</i>Ley de Faraday</a></li>
+        <li class="c-u9"><a href="#u9"><i>9</i>Inductancia</a></li>
+        <li class="c-u10"><a href="#u10"><i>10</i>Oscilaciones</a></li>
+        <li class="c-u11"><a href="#u11"><i>11</i>Corriente alterna</a></li>
+        <li class="c-u12"><a href="#u12"><i>12</i>Materiales</a></li>
+        <li class="c-u13"><a href="#u13"><i>13</i>Maxwell y ondas</a></li>
       </ol>
     </nav>
 
@@ -89,9 +96,9 @@
           <ul class="pildoras"><li>Polarización</li><li>Cuantización \(Q=Ne\)</li><li>Conservación</li>
             <li>Formas de electrizar</li><li>Gota de Millikan</li><li>Distribuciones \(\rho,\sigma,\lambda\)</li></ul></div>
         <div class="figs">
-          <figure><img src="fig/c1_coulomb.png" alt="Fuerza de Coulomb entre dos cargas puntuales" loading="lazy">
+          <figure><img src="fig/c1_coulomb.png" width="850" height="478" alt="Fuerza de Coulomb entre dos cargas puntuales" loading="lazy">
             <figcaption>1.1 — Fuerza entre dos cargas: misma recta, sentidos opuestos.</figcaption></figure>
-          <figure><img src="fig/c1_millikan.png" alt="Experimento de la gota de aceite de Millikan" loading="lazy">
+          <figure><img src="fig/c1_millikan.png" width="807" height="543" alt="Experimento de la gota de aceite de Millikan" loading="lazy">
             <figcaption>1.2 — Gota de Millikan: equilibrio entre peso y fuerza eléctrica.</figcaption></figure>
         </div>
         <p class="nota"><b>Dato:</b> el salto de carga es tan pequeño que en problemas macroscópicos se trata la
@@ -120,9 +127,9 @@
           <ul class="pildoras"><li>Superposición</li><li>Líneas de fuerza</li><li>Dipolo eléctrico</li>
             <li>Distribuciones continuas</li><li>Flujo eléctrico</li></ul></div>
         <div class="figs">
-          <figure><img src="fig/c2_lineas.png" alt="Líneas de campo: carga positiva, negativa, dipolo y dos cargas iguales" loading="lazy">
+          <figure><img src="fig/c2_lineas.png" width="1237" height="1212" alt="Líneas de campo: carga positiva, negativa, dipolo y dos cargas iguales" loading="lazy">
             <figcaption>2.1 — Cuatro configuraciones básicas de líneas de fuerza.</figcaption></figure>
-          <figure><img src="fig/c2_dipolo.png" alt="Dipolo eléctrico y su momento dipolar" loading="lazy">
+          <figure><img src="fig/c2_dipolo.png" width="958" height="742" alt="Dipolo eléctrico y su momento dipolar" loading="lazy">
             <figcaption>2.2 — Dipolo: dos cargas iguales y opuestas separadas una distancia d.</figcaption></figure>
         </div>
         <p class="nota idea"><b>Idea clave:</b> las líneas de fuerza no son trayectorias. Donde se juntan, \(E\) es
@@ -150,9 +157,9 @@
           <ul class="pildoras"><li>Simetría esférica</li><li>Cilíndrica</li><li>Plana</li>
             <li>Gauss ⇒ Coulomb</li><li>Conductores</li><li>Aislantes</li></ul></div>
         <div class="figs">
-          <figure><img src="fig/c3_simetrias.png" alt="Simetría esférica, cilíndrica y plana con su superficie gaussiana" loading="lazy">
+          <figure><img src="fig/c3_simetrias.png" width="1441" height="568" alt="Simetría esférica, cilíndrica y plana con su superficie gaussiana" loading="lazy">
             <figcaption>3.1 — Las tres simetrías básicas y la gaussiana que le toca a cada una.</figcaption></figure>
-          <figure><img src="fig/c3_hidrogeno.png" alt="Densidad, carga encerrada y campo del átomo de hidrógeno" loading="lazy">
+          <figure><img src="fig/c3_hidrogeno.png" width="1532" height="500" alt="Densidad, carga encerrada y campo del átomo de hidrógeno" loading="lazy">
             <figcaption>3.2 — Densidad, carga encerrada y campo del átomo de hidrógeno.</figcaption></figure>
         </div>
         <p class="nota alerta"><b>Error común:</b> confundir \(q_{\text{enc}}\) con la carga total del sistema.
@@ -180,9 +187,9 @@
           <ul class="pildoras"><li>Superficies equipotenciales</li><li>Energía potencial</li>
             <li>Dipolo lejano</li><li>Continuidad de V</li><li>Torque sobre un dipolo</li></ul></div>
         <div class="figs">
-          <figure><img src="fig/c4_equipotenciales.png" alt="Equipotenciales y líneas de campo en carga puntual, dipolo y campo uniforme" loading="lazy">
+          <figure><img src="fig/c4_equipotenciales.png" width="1532" height="619" alt="Equipotenciales y líneas de campo en carga puntual, dipolo y campo uniforme" loading="lazy">
             <figcaption>4.1 — Equipotenciales y líneas de campo: siempre se cortan a 90°.</figcaption></figure>
-          <figure><img src="fig/c4_anillo.png" alt="Potencial en el eje de un anillo cargado" loading="lazy">
+          <figure><img src="fig/c4_anillo.png" width="1452" height="571" alt="Potencial en el eje de un anillo cargado" loading="lazy">
             <figcaption>4.2 — Potencial del anillo en su eje; cerca del centro es una parábola.</figcaption></figure>
         </div>
         <p class="nota idea"><b>¿Por qué \(\vec E\perp\) equipotencial?</b> Al moverse un \(d\vec r\) sobre ella,
@@ -210,9 +217,9 @@
           <ul class="pildoras"><li>Plano, cilíndrico, esférico</li><li>Serie y paralelo</li>
             <li>Energía y densidad u</li><li>Constante K</li><li>Vectores D, E, P</li><li>Gauss con dieléctricos</li></ul></div>
         <div class="figs">
-          <figure><img src="fig/c5_geometrias.png" alt="Condensador plano, cilíndrico y esférico con sus capacidades" loading="lazy">
+          <figure><img src="fig/c5_geometrias.png" width="1532" height="632" alt="Condensador plano, cilíndrico y esférico con sus capacidades" loading="lazy">
             <figcaption>5.1 — Las tres geometrías clásicas y su capacidad en el vacío.</figcaption></figure>
-          <figure><img src="fig/c5_s3p36.png" alt="Campo, densidad de energía y reparto dentro y fuera de una esfera" loading="lazy">
+          <figure><img src="fig/c5_s3p36.png" width="1532" height="544" alt="Campo, densidad de energía y reparto dentro y fuera de una esfera" loading="lazy">
             <figcaption>5.2 — Solo 1/6 de la energía queda dentro de la esfera cargada.</figcaption></figure>
         </div>
         <p class="nota"><b>Cuidado con qué queda fijo:</b> con la batería conectada \(\Delta V\) es constante, y
@@ -241,9 +248,9 @@
           <ul class="pildoras"><li>Densidad de corriente</li><li>Modelo de Drude</li><li>R en serie y paralelo</li>
             <li>FEM y resistencia interna</li><li>Kirchhoff</li><li>Circuito RC</li><li>Efecto Joule</li></ul></div>
         <div class="figs">
-          <figure><img src="fig/c6_kirchhoff.png" alt="Leyes de Kirchhoff de nodos y mallas con criterio de signos" loading="lazy">
+          <figure><img src="fig/c6_kirchhoff.png" width="1264" height="592" alt="Leyes de Kirchhoff de nodos y mallas con criterio de signos" loading="lazy">
             <figcaption>6.1 — Las dos leyes de Kirchhoff y el criterio de signos completo.</figcaption></figure>
-          <figure><img src="fig/c6_rc.png" alt="Carga, corriente y reparto de energía en un circuito RC" loading="lazy">
+          <figure><img src="fig/c6_rc.png" width="1552" height="539" alt="Carga, corriente y reparto de energía en un circuito RC" loading="lazy">
             <figcaption>6.2 — Circuito RC: la fuente entrega Cε² y se reparte mitad y mitad.</figcaption></figure>
         </div>
         <p class="nota idea"><b>Sorpresa:</b> al cargar un RC, exactamente la mitad de la energía que entrega la
@@ -252,6 +259,298 @@
           <a class="btn sec peq" href="demostraciones.html#rc">Demostración: carga del RC</a>
           <a class="btn sec peq" href="simuladores.html#rc">Simulador RC</a>
           <a class="btn sec peq" href="problemas.html#u6">Problemas de la unidad</a>
+        </div>
+      </section>
+
+      <!-- U7 -->
+      <section class="tarjeta unidad c-u7" id="u7">
+        <div class="u-cab"><span class="u-num">7</span>
+          <div><h2>Campo magnético y ley de Ampère</h2><p>Las cargas quietas crean \(\vec E\); las que se mueven, además, crean \(\vec B\).</p></div></div>
+        <div class="formula-grande">\(\displaystyle \vec F_m=q\,\vec v\times\vec B\qquad \oint_C\vec B\cdot d\vec l=\mu_0 I\)<small>Fuerza magnética y Ampère</small></div>
+        <div class="explica">
+          <p>En 1820 Oersted vio que una corriente desvía una brújula: la electricidad y el magnetismo están
+            unidos. Una carga \(q\) que se mueve en un campo \(\vec B\) siente una fuerza <b>perpendicular</b> a
+            su velocidad y al campo. Si está quieta, no siente nada. \(B\) se mide en tesla (1 T = 10⁴ gauss).</p>
+          <p>En un cable se suman las fuerzas sobre todas las cargas: \(\vec F_m=\int_C I\,d\vec l\times\vec B\).
+            En un campo uniforme, la fuerza total sobre una espira <b>cerrada</b> es cero, pero puede haber torque:
+            \(\vec\tau=\vec m\times\vec B\), con momento magnético \(\vec m=I\vec A\). Así giran los motores.</p>
+          <p>Para calcular el campo de una corriente hay dos caminos. <b>Biot–Savart</b> suma el aporte de cada
+            trocito de cable y sirve siempre. <b>Ampère</b> es más corto, pero solo ayuda cuando hay simetría, igual
+            que Gauss en la electrostática.</p>
+          \[\vec B(\vec r)=\frac{\mu_0}{4\pi}\int_C\frac{I\,d\vec l\times(\vec r-\vec r_s)}{|\vec r-\vec r_s|^3}\qquad
+            B_{\text{hilo}}=\frac{\mu_0I}{2\pi r}\]
+          <p>Maxwell completó la ley de Ampère: un campo eléctrico que cambia también crea \(\vec B\). Ese
+            término es la <b>corriente de desplazamiento</b> \(I_D=\varepsilon_0\,d\phi_E/dt\), y la corriente
+            total es \(I=I_C+I_D\).</p>
+        </div>
+        <div><div class="sub">Temas</div>
+          <ul class="pildoras"><li>Experimento de Oersted</li><li>Fuerza magnética</li><li>Torque sobre una espira</li>
+            <li>Biot–Savart</li><li>Líneas de inducción</li><li>Ampère–Maxwell</li><li>Energía \(u=B^2/2\mu_0\)</li></ul></div>
+        <div class="figs">
+          <figure><img src="fig/c7_fuerza.png" width="1047" height="545" alt="Carga girando en un campo magnético uniforme y fuerza sobre un cable" loading="lazy">
+            <figcaption>7.1 — La fuerza es perpendicular a v: curva la trayectoria sin cambiar la rapidez.</figcaption></figure>
+          <figure><img src="fig/c7_hilo.png" width="1015" height="535" alt="Líneas de inducción circulares alrededor de un hilo y gráfica de B contra r" loading="lazy">
+            <figcaption>7.2 — El campo de un hilo da vueltas a su alrededor y cae como 1/r.</figcaption></figure>
+        </div>
+        <p class="nota idea"><b>Idea clave:</b> la fuerza magnética nunca hace trabajo, porque siempre es
+          perpendicular a la velocidad. Puede desviar una carga, pero no acelerarla ni frenarla.</p>
+        <p class="nota"><b>Líneas de inducción:</b> son cerradas, no se cruzan, \(\vec B\) es tangente a ellas y
+          donde están más juntas el campo es más intenso.</p>
+        <div class="enlaces">
+          <a class="btn sec peq" href="demostraciones.html#hilo">Demostración: campo de un hilo con corriente</a>
+          <a class="btn sec peq" href="simuladores.html#magnetico">Simulador de fuerza magnética</a>
+          <a class="btn sec peq" href="problemas.html#u7">Problemas de la unidad</a>
+        </div>
+      </section>
+
+      <!-- U8 -->
+      <section class="tarjeta unidad c-u8" id="u8">
+        <div class="u-cab"><span class="u-num">8</span>
+          <div><h2>Ley de Faraday</h2><p>Un flujo magnético que cambia con el tiempo produce electricidad.</p></div></div>
+        <div class="formula-grande">\(\displaystyle \varepsilon_{ind}=-N\,\frac{d\phi_B}{dt}\)<small>Faraday y Lenz</small></div>
+        <div class="explica">
+          <p>El flujo \(\phi_B=\int\vec B\cdot d\vec A\) puede cambiar de muchas formas: acercando un imán, variando
+            la corriente de otro circuito, girando la espira o deformándola. En todos los casos aparece una
+            <b>fem inducida</b>, tanto mayor cuanto más rápido cambie el flujo.</p>
+          <p>El signo menos es la <b>ley de Lenz</b>: lo inducido siempre se opone a la causa que lo produce. Si el
+            flujo crece, la corriente inducida intenta reducirlo; si baja, intenta mantenerlo. Es la conservación
+            de la energía: si fuera al revés, el imán se aceleraría solo.</p>
+          <p>Una barra de largo \(L\) que se mueve con velocidad \(v\) perpendicular a \(\vec B\) se polariza hasta que
+            la fuerza eléctrica equilibra a la magnética: \(qE=qvB\). Entre sus extremos queda la
+            <b>fem de movimiento</b> \(\varepsilon=BLv\), el mismo valor que da Faraday.</p>
+        </div>
+        <div><div class="sub">Temas</div>
+          <ul class="pildoras"><li>Flujo magnético</li><li>Formas de inducción</li><li>Ley de Lenz</li>
+            <li>fem de movimiento</li><li>Efecto Hall</li><li>Aplicaciones</li></ul></div>
+        <div class="figs">
+          <figure><img src="fig/c8_lenz.png" width="1038" height="348" alt="Ley de Lenz: imán que se acerca y se aleja de una espira" loading="lazy">
+            <figcaption>8.1 — Ley de Lenz: la espira repele al imán que llega y atrae al que se va.</figcaption></figure>
+          <figure><img src="fig/c8_barra.png" width="699" height="460" alt="Barra conductora que se mueve sobre dos rieles en un campo magnético" loading="lazy">
+            <figcaption>8.2 — Barra sobre rieles: la corriente inducida crea una fuerza que la frena.</figcaption></figure>
+        </div>
+        <p class="nota"><b>Dónde se usa:</b> generadores y transformadores, cocinas de inducción, sensores,
+          telecomunicaciones, trenes de levitación magnética y equipos médicos.</p>
+        <p class="nota alerta"><b>Error común:</b> creer que basta con un flujo grande. Si el flujo es enorme pero
+          constante, la fem inducida es cero.</p>
+        <div class="enlaces">
+          <a class="btn sec peq" href="demostraciones.html#barra-movil">Demostración: barra móvil</a>
+          <a class="btn sec peq" href="simuladores.html#induccion">Simulador de inducción</a>
+          <a class="btn sec peq" href="problemas.html#u8">Problemas de la unidad</a>
+        </div>
+      </section>
+
+      <!-- U9 -->
+      <section class="tarjeta unidad c-u9" id="u9">
+        <div class="u-cab"><span class="u-num">9</span>
+          <div><h2>Inductancia</h2><p>Una bobina se resiste a que su corriente cambie, y guarda energía en su campo.</p></div></div>
+        <div class="formula-grande">\(\displaystyle L=\frac{N\phi_B}{i}\qquad \varepsilon_{ind}=-L\,\frac{di}{dt}\)<small>Autoinductancia</small></div>
+        <div class="explica">
+          <p>Cuando cambia la corriente de una bobina, cambia también el flujo que ella misma crea, y aparece una fem
+            que se opone al cambio. La constante que relaciona ambas cosas es la <b>inductancia</b> \(L\), que se mide
+            en henry (1 H = 1 Wb/A) y depende solo de la geometría y del medio.</p>
+          <p>Para un solenoide ideal de \(N\) vueltas, sección \(A\) y largo \(l\): \(L=\mu_0N^2A/l\). Si dos bobinas
+            están cerca, la corriente de una induce fem en la otra: \(\varepsilon_2=-M\,di_1/dt\), donde \(M\) es la
+            <b>inductancia mutua</b>, igual en los dos sentidos.</p>
+          <p>En un circuito <b>RL</b> la corriente no salta a su valor final: crece poco a poco con la constante de
+            tiempo \(\tau=L/R\). La bobina cargada guarda la energía \(U=\tfrac12Li^2\).</p>
+          \[\varepsilon-Ri-L\frac{di}{dt}=0\quad\Rightarrow\quad i(t)=\frac{\varepsilon}{R}\left(1-e^{-Rt/L}\right)\]
+        </div>
+        <div><div class="sub">Temas</div>
+          <ul class="pildoras"><li>Autoinductancia</li><li>Solenoide</li><li>Toroide</li><li>Inductancia mutua</li>
+            <li>Circuito RL</li><li>Constante \(\tau=L/R\)</li></ul></div>
+        <div class="figs">
+          <figure><img src="fig/c9_toroide.png" width="987" height="541" alt="Toroide de sección rectangular y tira de flujo para calcular su inductancia" loading="lazy">
+            <figcaption>9.1 — Toroide de sección rectangular: B cambia con r, por eso se integra.</figcaption></figure>
+          <figure><img src="fig/c9_rl.png" width="1076" height="494" alt="Corriente y voltaje de la bobina en un circuito RL" loading="lazy">
+            <figcaption>9.2 — Circuito RL: en t = τ la corriente llega al 63 % de su valor final.</figcaption></figure>
+        </div>
+        <p class="nota idea"><b>Para recordar:</b> al cerrar el interruptor la bobina se comporta como un circuito
+          abierto, y después de mucho tiempo, como un simple cable. El condensador hace lo contrario.</p>
+        <div class="enlaces">
+          <a class="btn sec peq" href="demostraciones.html#toroide">Demostración: inductancia del toroide</a>
+          <a class="btn sec peq" href="problemas.html#u9">Problemas de la unidad</a>
+        </div>
+      </section>
+
+      <!-- U10 -->
+      <section class="tarjeta unidad c-u10" id="u10">
+        <div class="u-cab"><span class="u-num">10</span>
+          <div><h2>Oscilaciones electromagnéticas</h2><p>Un condensador y una bobina se pasan la energía, como un resorte y una masa.</p></div></div>
+        <div class="formula-grande">\(\displaystyle \omega_0=\frac{1}{\sqrt{LC}}\qquad \omega=\sqrt{\omega_0^2-\left(\frac{R}{2L}\right)^2}\)<small>Circuitos LC y RLC</small></div>
+        <div class="explica">
+          <p>En un circuito <b>LC</b> sin resistencia, la carga cumple \(\ddot q+q/LC=0\), la misma ecuación de una masa con
+            resorte. La energía va y viene entre el campo eléctrico del condensador, \(q^2/2C\), y el campo magnético de
+            la bobina, \(\tfrac12Li^2\). El total no cambia.</p>
+          <p>Con resistencia, cada vuelta pierde energía en forma de calor y la oscilación se apaga:</p>
+          \[\ddot q+\frac RL\,\dot q+\frac{1}{LC}\,q=0\quad\Rightarrow\quad q(t)=A\,e^{-Rt/2L}\,\mathrm{sen}(\omega t+\varphi)\]
+          <p>Hay tres casos según se compare \(\omega_R=R/2L\) con \(\omega_0\): <b>subamortiguado</b>
+            (\(\omega_R\lt\omega_0\), oscila y se apaga), <b>crítico</b> (\(\omega_R=\omega_0\), vuelve a cero lo más
+            rápido posible sin oscilar) y <b>sobreamortiguado</b> (\(\omega_R\gt\omega_0\), vuelve despacio).
+            La frontera está en \(R_c=2\sqrt{L/C}\).</p>
+        </div>
+        <div class="tabla-env"><table>
+          <thead><tr><th>Mecánica</th><th>Electromagnetismo</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td>posición \(x\)</td><td>carga \(q\)</td><td>lo que oscila</td></tr>
+            <tr><td>velocidad \(v=\dot x\)</td><td>corriente \(i=\dot q\)</td><td>la rapidez del cambio</td></tr>
+            <tr><td>masa \(m\)</td><td>inductancia \(L\)</td><td>se opone al cambio de movimiento</td></tr>
+            <tr><td>resorte \(k\)</td><td>\(1/C\)</td><td>empuja de vuelta al equilibrio</td></tr>
+            <tr><td>rozamiento \(b\)</td><td>resistencia \(R\)</td><td>gasta la energía</td></tr>
+          </tbody></table></div>
+        <div><div class="sub">Temas</div>
+          <ul class="pildoras"><li>Circuito LC</li><li>Analogía mecánica</li><li>RLC en serie</li>
+            <li>Amortiguamiento</li><li>Resistencia crítica</li><li>Energía</li></ul></div>
+        <div class="figs">
+          <figure><img src="fig/c10_analogia.png" width="1018" height="345" alt="Analogía entre masa con resorte y circuito LC" loading="lazy">
+            <figcaption>10.1 — La misma ecuación para el resorte y para el circuito LC.</figcaption></figure>
+          <figure><img src="fig/c10_regimenes.png" width="1233" height="455" alt="Los tres regímenes de amortiguamiento de un circuito RLC" loading="lazy">
+            <figcaption>10.2 — Los tres regímenes con L = 8 mH y C = 45 µF (los valores del S6P8).</figcaption></figure>
+        </div>
+        <p class="nota idea"><b>Balance de energía:</b> en un RLC la energía total baja exactamente al ritmo del efecto
+          Joule: \(dU/dt=-Ri^2\).</p>
+        <div class="enlaces">
+          <a class="btn sec peq" href="demostraciones.html#oscilaciones">Demostración: oscilación RLC</a>
+          <a class="btn sec peq" href="simuladores.html#rlc">Simulador RLC</a>
+          <a class="btn sec peq" href="problemas.html#u10">Problemas de la unidad</a>
+        </div>
+      </section>
+
+      <!-- U11 -->
+      <section class="tarjeta unidad c-u11" id="u11">
+        <div class="u-cab"><span class="u-num">11</span>
+          <div><h2>Corriente alterna</h2><p>Fuentes que oscilan, y tres elementos que responden cada uno a su ritmo.</p></div></div>
+        <div class="formula-grande">\(\displaystyle Z=\sqrt{R^2+(X_L-X_C)^2}\qquad I_M=\frac{V_M}{Z}\)<small>RLC en serie</small></div>
+        <div class="explica">
+          <p>Una bobina que gira en un campo magnético genera una fem \(v(t)=V_M\,\mathrm{sen}\,\omega t\). Cada elemento
+            responde distinto: en la <b>resistencia</b> la corriente va en fase con el voltaje, en el <b>condensador</b> se
+            adelanta \(\pi/2\) y en la <b>bobina</b> se atrasa \(\pi/2\).</p>
+          <p>Los <b>fasores</b> convierten este problema en uno de vectores: \(V_R\), \(V_L\) y \(V_C\) se suman como
+            flechas. El resultado es la <b>impedancia</b> \(Z\), que hace el papel de la resistencia, y el desfase
+            \(\tan\phi=(X_L-X_C)/R\).</p>
+          <p>Los aparatos miden valores <b>eficaces</b>, los de una corriente continua que calentaría igual:
+            \(I_{ef}=I_M/\sqrt2\) y \(V_{ef}=V_M/\sqrt2\). La potencia media es \(P_m=V_{ef}I_{ef}\cos\phi\), y
+            \(\cos\phi\) se llama <b>factor de potencia</b>.</p>
+        </div>
+        <div class="tabla-env"><table>
+          <thead><tr><th>Elemento</th><th>Se opone con</th><th>Corriente respecto al voltaje</th><th>Si sube la frecuencia</th></tr></thead>
+          <tbody>
+            <tr><td>Resistencia</td><td>\(R\)</td><td>en fase</td><td>no cambia</td></tr>
+            <tr><td>Condensador</td><td>\(X_C=1/\omega C\)</td><td>adelantada 90°</td><td>se opone menos</td></tr>
+            <tr><td>Bobina</td><td>\(X_L=\omega L\)</td><td>atrasada 90°</td><td>se opone más</td></tr>
+          </tbody></table></div>
+        <div class="explica">
+          <p>En la <b>resonancia</b>, \(\omega_{res}=1/\sqrt{LC}\), las dos reactancias se anulan: \(Z=R\) y la corriente
+            en serie es máxima. El <b>factor de calidad</b> \(Q_0=\omega_{res}/\Delta\omega=\omega_{res}L/R\) indica qué tan
+            estrecho es el pico. En paralelo ocurre lo contrario: la corriente de la fuente es mínima.</p>
+          <p>Un <b>transformador</b> ideal cambia el voltaje según sus vueltas, \(V_p/V_s=N_p/N_s\), y conserva la
+            potencia, \(V_pI_p=V_sI_s\). Un <b>filtro</b> RC deja pasar unas frecuencias y atenúa otras: si la salida se
+            toma en \(C\) es pasa bajas, y si se toma en \(R\) es pasa altas.</p>
+        </div>
+        <div><div class="sub">Temas</div>
+          <ul class="pildoras"><li>Generadores</li><li>Fasores</li><li>Reactancias</li><li>Valores eficaces</li><li>Impedancia</li>
+            <li>Potencia media</li><li>Resonancia</li><li>Transformadores</li><li>Filtros</li></ul></div>
+        <div class="figs">
+          <figure><img src="fig/c11_fasores.png" width="1023" height="534" alt="Diagrama de fasores de un RLC y ondas de voltaje y corriente desfasadas" loading="lazy">
+            <figcaption>11.1 — Fasores: los voltajes se suman como vectores, no como números.</figcaption></figure>
+          <figure><img src="fig/c11_resonancia.png" width="1103" height="508" alt="Curvas de resonancia para varias resistencias y ganancia de los filtros RC" loading="lazy">
+            <figcaption>11.2 — Resonancia para tres resistencias, y ganancia de los filtros RC.</figcaption></figure>
+        </div>
+        <p class="nota alerta"><b>Error común:</b> sumar \(V_R+V_L+V_C\) como números. Los voltajes de la bobina o del
+          condensador pueden ser incluso mayores que el de la fuente, porque se restan entre sí.</p>
+        <div class="enlaces">
+          <a class="btn sec peq" href="demostraciones.html#impedancia">Demostración: impedancia y resonancia</a>
+          <a class="btn sec peq" href="simuladores.html#alterna">Simulador de corriente alterna</a>
+          <a class="btn sec peq" href="problemas.html#u11">Problemas de la unidad</a>
+        </div>
+      </section>
+
+      <!-- U12 -->
+      <section class="tarjeta unidad c-u12" id="u12">
+        <div class="u-cab"><span class="u-num">12</span>
+          <div><h2>Propiedades magnéticas de la materia</h2><p>Cada átomo es un imán diminuto; lo que cambia es cómo se ordenan.</p></div></div>
+        <div class="formula-grande">\(\displaystyle \vec B=\mu_0(\vec H+\vec M)\qquad \vec M=\chi\vec H\)<small>Campo dentro de un material</small></div>
+        <div class="explica">
+          <p>Si partes un imán obtienes dos imanes, nunca un polo suelto. Hasta hoy no se ha observado un
+            <b>monopolo magnético</b>, aunque Dirac mostró en 1931 que la teoría los permite. Por eso el flujo magnético por
+            cualquier superficie cerrada es cero: \(\oint\vec B\cdot d\vec A=0\).</p>
+          <p>Un electrón en órbita es una pequeña espira de corriente, con momento magnético \(\mu=\dfrac{e}{2m}L\). Su unidad
+            natural es el <b>magnetón de Bohr</b>, \(\mu_B=e\hbar/2m=9{,}27\times10^{-24}\) J/T. El giro intrínseco (espín)
+            también aporta.</p>
+          <p>La <b>magnetización</b> \(\vec M=d\vec\mu/dV\) mide cuánto momento magnético hay por unidad de volumen. La
+            permeabilidad del material es \(\mu_m=\mu_0(1+\chi)\), donde \(\chi\) es la susceptibilidad.</p>
+        </div>
+        <div class="tabla-env"><table>
+          <thead><tr><th>Tipo</th><th>Susceptibilidad</th><th>Qué hace</th><th>Ejemplos</th></tr></thead>
+          <tbody>
+            <tr><td><b>Diamagnético</b></td><td>\(\chi\lt0\), muy pequeña</td><td>Se magnetiza en contra del campo. El caso ideal es el superconductor, donde \(B=0\).</td><td>bismuto, cobre, plata, cinc</td></tr>
+            <tr><td><b>Paramagnético</b></td><td>\(\chi\gt0\), pequeña</td><td>Sus momentos se alinean un poco; el calor los desordena (ley de Curie, \(\chi\propto1/T\)).</td><td>aluminio, titanio, platino, oxígeno</td></tr>
+            <tr><td><b>Ferromagnético</b></td><td>\(\chi\gg1\)</td><td>Tiene dominios ya ordenados y guarda memoria. Sobre la temperatura de Curie se vuelve paramagnético.</td><td>hierro, cobalto, níquel, gadolinio</td></tr>
+          </tbody></table></div>
+        <div class="tabla-env"><table>
+          <thead><tr><th>Material ferromagnético</th><th>Saturación \(B_s\) (T)</th><th>Campo coercitivo (A/cm)</th><th>Permeabilidad relativa inicial</th></tr></thead>
+          <tbody>
+            <tr><td>Hierro magnético (chapa 0,2 cm)</td><td>2,15</td><td>0,8</td><td>250</td></tr>
+            <tr><td>Si‑Fe M36 laminado en frío</td><td>2,04</td><td>0,36</td><td>500</td></tr>
+            <tr><td>45 Permalloy</td><td>1,6</td><td>0,024</td><td>2 700</td></tr>
+            <tr><td>Mumetal</td><td>0,8</td><td>0,012</td><td>30 000</td></tr>
+            <tr><td>Supermalloy</td><td>0,78</td><td>0,004</td><td>100 000</td></tr>
+          </tbody></table></div>
+        <div><div class="sub">Temas</div>
+          <ul class="pildoras"><li>Monopolos y dipolos</li><li>Gauss magnético</li><li>Magnetón de Bohr</li>
+            <li>Magnetización M</li><li>Campo H</li><li>Ley de Curie</li><li>Dominios</li><li>Histéresis</li></ul></div>
+        <div class="figs">
+          <figure><img src="fig/c12_materiales.png" width="1044" height="663" alt="Orientación de los momentos magnéticos en materiales diamagnéticos, paramagnéticos y ferromagnéticos" loading="lazy">
+            <figcaption>12.1 — Cómo responde cada tipo de material cuando se aplica un campo.</figcaption></figure>
+          <figure><img src="fig/c12_histeresis.png" width="751" height="511" alt="Ciclo de histéresis con remanencia y campo coercitivo" loading="lazy">
+            <figcaption>12.2 — Histéresis: el material recuerda que estuvo imantado.</figcaption></figure>
+        </div>
+        <p class="nota idea"><b>Histéresis en la vida real:</b> un ciclo ancho sirve para imanes permanentes y memorias;
+          uno angosto, para núcleos de transformador, porque pierde menos energía en cada vuelta.</p>
+        <div class="enlaces">
+          <a class="btn sec peq" href="problemas.html#u12">Problemas de la unidad</a>
+          <a class="btn sec peq" href="formulario.html">Formulario</a>
+        </div>
+      </section>
+
+      <!-- U13 -->
+      <section class="tarjeta unidad c-u13" id="u13">
+        <div class="u-cab"><span class="u-num">13</span>
+          <div><h2>Ecuaciones de Maxwell y ondas</h2><p>Cuatro ecuaciones resumen todo el curso y predicen que la luz es una onda.</p></div></div>
+        <div class="formula-grande">\(\displaystyle c=\frac{1}{\sqrt{\varepsilon_0\mu_0}}\approx3\times10^8\ \text{m/s}\)<small>Velocidad de la luz</small></div>
+        <div class="tabla-env"><table>
+          <thead><tr><th>Ley</th><th>Forma integral</th><th>Forma diferencial</th><th>Qué dice</th></tr></thead>
+          <tbody>
+            <tr><td>Gauss eléctrica</td><td>\(\oint\vec E\cdot d\vec s=\dfrac{q}{\varepsilon_0}\)</td><td>\(\nabla\cdot\vec E=\dfrac{\rho}{\varepsilon_0}\)</td><td>Las cargas crean \(\vec E\).</td></tr>
+            <tr><td>Gauss magnética</td><td>\(\oint\vec B\cdot d\vec s=0\)</td><td>\(\nabla\cdot\vec B=0\)</td><td>No hay polos sueltos.</td></tr>
+            <tr><td>Ampère–Maxwell</td><td>\(\oint\vec B\cdot d\vec l=\mu_0\Big(I_C+\varepsilon_0\dfrac{d\phi_E}{dt}\Big)\)</td><td>\(\nabla\times\vec B=\mu_0\vec J+\mu_0\varepsilon_0\dfrac{\partial\vec E}{\partial t}\)</td><td>Corrientes y \(\vec E\) variable crean \(\vec B\).</td></tr>
+            <tr><td>Faraday</td><td>\(\oint\vec E\cdot d\vec l=-\dfrac{d\phi_B}{dt}\)</td><td>\(\nabla\times\vec E=-\dfrac{\partial\vec B}{\partial t}\)</td><td>\(\vec B\) variable crea \(\vec E\).</td></tr>
+          </tbody></table></div>
+        <div class="explica">
+          <p>Para pasar de la forma integral a la diferencial se usan dos teoremas: el de la <b>divergencia</b> en las
+            leyes de Gauss y el de <b>Stokes</b> en las de Ampère y Faraday.</p>
+          <p>Las dos últimas se alimentan una a la otra: un \(\vec B\) que cambia crea \(\vec E\), y un \(\vec E\) que
+            cambia crea \(\vec B\). El resultado es una onda que viaja sola, incluso en el vacío:</p>
+          \[\frac{\partial^2E}{\partial x^2}=\frac{1}{c^2}\frac{\partial^2E}{\partial t^2}\qquad
+            \vec E=E_m\,\mathrm{sen}(kx-\omega t+\phi)\,\hat j\qquad \vec B=B_m\,\mathrm{sen}(kx-\omega t+\phi)\,\hat k\]
+          <p>\(\vec E\), \(\vec B\) y la dirección de avance son perpendiculares entre sí, van en fase y cumplen \(E=cB\).
+            La onda transporta energía: la densidad es \(u=\varepsilon_0E^2=B^2/\mu_0\), y el <b>vector de Poynting</b>
+            \(\vec S=\vec E\times\vec B/\mu_0\) indica cuánta potencia cruza cada metro cuadrado y hacia dónde.</p>
+        </div>
+        <div><div class="sub">Temas</div>
+          <ul class="pildoras"><li>Forma integral</li><li>Forma diferencial</li><li>Corriente de desplazamiento</li>
+            <li>Ecuación de onda</li><li>Onda plana</li><li>Densidad de energía</li><li>Vector de Poynting</li></ul></div>
+        <div class="figs">
+          <figure><img src="fig/c13_onda.png" width="1123" height="567" alt="Onda electromagnética plana con E y B perpendiculares" loading="lazy">
+            <figcaption>13.1 — Onda plana: E y B en fase, perpendiculares entre sí y al avance.</figcaption></figure>
+          <figure><img src="fig/c13_desplazamiento.png" width="722" height="440" alt="Corriente de desplazamiento entre las placas de un condensador" loading="lazy">
+            <figcaption>13.2 — Entre las placas no pasan cargas, pero el campo que cambia también crea B.</figcaption></figure>
+        </div>
+        <p class="nota idea"><b>Un hallazgo histórico:</b> en 1865 Maxwell calculó \(1/\sqrt{\varepsilon_0\mu_0}\) con medidas
+          eléctricas y le salió la velocidad de la luz. Hertz produjo estas ondas en el laboratorio hacia 1888.</p>
+        <div class="enlaces">
+          <a class="btn sec peq" href="demostraciones.html#ondas">Demostración: la luz es una onda EM</a>
+          <a class="btn sec peq" href="simuladores.html#onda">Simulador de onda EM</a>
+          <a class="btn sec peq" href="problemas.html#u13">Problemas de la unidad</a>
         </div>
       </section>
     </div>

@@ -85,6 +85,9 @@ document.addEventListener("DOMContentLoaded",function(){
     o.cx.strokeStyle=col("--card"); o.cx.lineWidth=2; o.cx.stroke();
   }
 
+  /* Utilidades para simuladores2.js (unidades 7 a 13). */
+  window.SIM={$:$,fmt:fmt,col:col,lienzo:lienzo,flecha:flecha,segmento:segmento,punto:punto};
+
   /* ---------- pestañas ---------- */
   var tabs=[].slice.call(document.querySelectorAll(".pestanas button")),
       paneles=[].slice.call(document.querySelectorAll(".sim"));

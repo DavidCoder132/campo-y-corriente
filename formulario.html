@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Formulario · Campo y Corriente</title>
-<meta name="description" content="51 fórmulas de electrostática y circuitos DC con buscador y filtro por unidad.">
+<meta name="description" content="101 fórmulas de Física II con buscador y filtro por unidad.">
 <script>try{var t=localStorage.getItem("cc-tema");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
@@ -14,6 +14,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script defer src="assets/comun.js"></script>
 <style>
+@media (max-width:700px){.buscador .seg{flex-wrap:nowrap;overflow-x:auto;max-width:100%}.buscador .seg button{white-space:nowrap}}
 .buscador{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px;padding:16px;position:sticky;top:74px;z-index:5}
 .buscador input{flex:1 1 260px;font-size:1rem;padding:11px 14px}
 .cuenta{font-weight:700;color:var(--ink2);font-size:.9rem;font-variant-numeric:tabular-nums}
@@ -40,14 +41,14 @@
     <div class="env">
       <span class="ceja">Repaso rápido</span>
       <h1>Formulario <span>con buscador</span></h1>
-      <p class="lead">Escribe un tema, un símbolo o una palabra (gauss, dipolo, RC, energía…) o filtra por unidad.
+      <p class="lead">Escribe un tema, un símbolo o una palabra (gauss, inducción, RLC, energía…) o filtra por unidad.
         Puedes copiar cualquier fórmula en LaTeX para tus apuntes.</p>
     </div>
   </section>
 
   <div class="env">
     <div class="tarjeta buscador">
-      <input type="search" id="q" placeholder="Buscar: gauss, dipolo, RC, capacidad…" autocomplete="off" aria-label="Buscar fórmula">
+      <input type="search" id="q" placeholder="Buscar: gauss, faraday, resonancia…" autocomplete="off" aria-label="Buscar fórmula">
       <span class="cuenta" id="cuenta"></span>
       <div class="seg" id="chips" role="group" aria-label="Filtrar por unidad" style="flex-basis:100%">
         <button type="button" data-u="" aria-pressed="true">Todas</button>
@@ -57,6 +58,13 @@
         <button type="button" data-u="U4" aria-pressed="false">Potencial</button>
         <button type="button" data-u="U5" aria-pressed="false">Condensadores</button>
         <button type="button" data-u="U6" aria-pressed="false">Circuitos</button>
+        <button type="button" data-u="U7" aria-pressed="false">Magnetismo</button>
+        <button type="button" data-u="U8" aria-pressed="false">Faraday</button>
+        <button type="button" data-u="U9" aria-pressed="false">Inductancia</button>
+        <button type="button" data-u="U10" aria-pressed="false">Oscilaciones</button>
+        <button type="button" data-u="U11" aria-pressed="false">Alterna</button>
+        <button type="button" data-u="U12" aria-pressed="false">Materiales</button>
+        <button type="button" data-u="U13" aria-pressed="false">Maxwell</button>
       </div>
     </div>
     <ul class="lista" id="lista"></ul>
@@ -68,6 +76,9 @@
         <div class="tarjeta">\(\varepsilon_0=8{,}854\times10^{-12}\ \text{C}^2/\text{N}\cdot\text{m}^2\)<small>permitividad del vacío</small></div>
         <div class="tarjeta">\(k=\dfrac{1}{4\pi\varepsilon_0}=8{,}99\times10^{9}\ \text{N}\cdot\text{m}^2/\text{C}^2\)<small>constante de Coulomb</small></div>
         <div class="tarjeta">\(e=1{,}602\times10^{-19}\ \text{C}\)<small>carga elemental</small></div>
+        <div class="tarjeta">\(\mu_0=4\pi\times10^{-7}\ \text{T}\cdot\text{m}/\text{A}\)<small>permeabilidad magnética del vacío</small></div>
+        <div class="tarjeta">\(c=2{,}998\times10^{8}\ \text{m}/\text{s}\)<small>velocidad de la luz en el vacío</small></div>
+        <div class="tarjeta">\(\mu_B=9{,}27\times10^{-24}\ \text{J}/\text{T}\)<small>magnetón de Bohr</small></div>
         <div class="tarjeta">\(a_0=0{,}53\times10^{-10}\ \text{m}\)<small>radio de Bohr</small></div>
         <div class="tarjeta">\(\rho_{\text{carbón}}\approx3{,}5\times10^{-5}\ \Omega\cdot\text{m}\)<small>resistividad del carbón</small></div>
       </div>
@@ -136,7 +147,64 @@ document.addEventListener("DOMContentLoaded",function(){
 ["U6","Circuitos",r`\sum\Delta V=0`,"Segunda ley de Kirchhoff: mallas"],
 ["U6","Circuitos",r`q(t)=C\varepsilon\left(1-e^{-t/RC}\right)`,"Carga del condensador en un circuito RC"],
 ["U6","Circuitos",r`i(t)=\frac{\varepsilon}{R}e^{-t/RC}\qquad\tau=RC`,"Corriente y constante de tiempo"],
-["U6","Circuitos",r`P=\Delta V\,I=RI^2=\frac{\Delta V^2}{R}`,"Potencia y efecto Joule"]
+["U6","Circuitos",r`P=\Delta V\,I=RI^2=\frac{\Delta V^2}{R}`,"Potencia y efecto Joule"],
+
+["U7","Magnetismo",r`\vec F_m=q\,\vec v\times\vec B`,"Fuerza magnética sobre una carga en movimiento"],
+["U7","Magnetismo",r`\vec F_m=\int_C I\,d\vec l\times\vec B`,"Fuerza sobre un cable con corriente"],
+["U7","Magnetismo",r`r=\frac{mv}{qB}\qquad T=\frac{2\pi m}{qB}`,"Radio y periodo de una carga que gira en B uniforme"],
+["U7","Magnetismo",r`\vec m=I\vec A\qquad\vec\tau=\vec m\times\vec B`,"Momento magnético y torque sobre una espira"],
+["U7","Magnetismo",r`\vec B=\frac{\mu_0}{4\pi}\int_C\frac{I\,d\vec l\times(\vec r-\vec r_s)}{|\vec r-\vec r_s|^3}`,"Ley de Biot y Savart"],
+["U7","Magnetismo",r`B=\frac{\mu_0I}{2\pi r}`,"Campo de un hilo infinito con corriente"],
+["U7","Magnetismo",r`\oint_C\vec B\cdot d\vec l=\mu_0I`,"Ley circuital de Ampère"],
+["U7","Magnetismo",r`I=I_C+I_D\qquad I_D=\varepsilon_0\frac{d\phi_E}{dt}`,"Corriente de desplazamiento de Maxwell"],
+["U7","Magnetismo",r`u_B=\frac{B^2}{2\mu_0}\qquad U=\frac{1}{2\mu_0}\int B^2\,dV`,"Energía del campo magnético"],
+
+["U8","Faraday",r`\phi_B=\int\vec B\cdot d\vec A`,"Flujo magnético; se mide en weber"],
+["U8","Faraday",r`\varepsilon_{ind}=-N\frac{d\phi_B}{dt}`,"Ley de Faraday; el signo menos es la ley de Lenz"],
+["U8","Faraday",r`\varepsilon=BLv`,"fem de movimiento de una barra"],
+["U8","Faraday",r`\Delta V=\tfrac12B\omega L^2`,"Varilla que gira alrededor de un extremo"],
+["U8","Faraday",r`V_H=avB\qquad N=\frac{IB}{d\,q\,V_H}`,"Efecto Hall; a ancho y d espesor de la cinta"],
+
+["U9","Inductancia",r`L=\frac{N\phi_B}{i}\qquad\varepsilon=-L\frac{di}{dt}`,"Autoinductancia; se mide en henry"],
+["U9","Inductancia",r`L=\frac{\mu_0N^2A}{l}`,"Solenoide ideal"],
+["U9","Inductancia",r`L=\frac{\mu_0N^2h}{2\pi}\ln\frac ba`,"Toroide de sección rectangular"],
+["U9","Inductancia",r`M=\frac{N_2\phi_{21}}{i_1}=\frac{N_1\phi_{12}}{i_2}`,"Inductancia mutua"],
+["U9","Inductancia",r`i(t)=\frac{\varepsilon}{R}\left(1-e^{-Rt/L}\right)\qquad\tau=\frac LR`,"Corriente en un circuito RL"],
+["U9","Inductancia",r`U=\tfrac12Li^2`,"Energía guardada en una bobina"],
+
+["U10","Oscilaciones",r`\ddot q+\frac{q}{LC}=0\qquad\omega_0=\frac{1}{\sqrt{LC}}`,"Circuito LC sin resistencia"],
+["U10","Oscilaciones",r`\ddot q+\frac RL\dot q+\frac{q}{LC}=0`,"Ecuación del circuito RLC en serie"],
+["U10","Oscilaciones",r`q(t)=A\,e^{-Rt/2L}\,\mathrm{sen}(\omega t+\varphi)`,"Oscilación subamortiguada"],
+["U10","Oscilaciones",r`\omega=\sqrt{\frac{1}{LC}-\frac{R^2}{4L^2}}`,"Frecuencia angular con amortiguamiento"],
+["U10","Oscilaciones",r`R_c=2\sqrt{\frac LC}`,"Resistencia crítica: desde aquí no oscila"],
+["U10","Oscilaciones",r`U=\frac{q^2}{2C}+\frac{Li^2}{2}\qquad\frac{dU}{dt}=-Ri^2`,"Energía del RLC y su pérdida por efecto Joule"],
+
+["U11","Alterna",r`X_C=\frac{1}{\omega C}\qquad X_L=\omega L`,"Reactancia capacitiva e inductiva"],
+["U11","Alterna",r`I_{ef}=\frac{I_M}{\sqrt2}\qquad V_{ef}=\frac{V_M}{\sqrt2}`,"Valores eficaces (rms)"],
+["U11","Alterna",r`Z=\sqrt{R^2+(X_L-X_C)^2}`,"Impedancia de un RLC en serie"],
+["U11","Alterna",r`I_M=\frac{V_M}{Z}\qquad\tan\phi=\frac{X_L-X_C}{R}`,"Corriente y desfase"],
+["U11","Alterna",r`P_m=V_{ef}I_{ef}\cos\phi=I_{ef}^2R`,"Potencia media; cos φ es el factor de potencia"],
+["U11","Alterna",r`\omega_{res}=\frac{1}{\sqrt{LC}}`,"Resonancia"],
+["U11","Alterna",r`Q_0=\frac{\omega_{res}}{\Delta\omega}=\frac{\omega_{res}L}{R}`,"Factor de calidad de un RLC en serie"],
+["U11","Alterna",r`\frac{V_p}{V_s}=\frac{N_p}{N_s}\qquad V_pI_p=V_sI_s`,"Transformador ideal"],
+["U11","Alterna",r`Z_{ef}=\left(\frac{N_1}{N_2}\right)^2Z`,"Ajuste de impedancias con un transformador"],
+["U11","Alterna",r`g=\frac{1}{\sqrt{1+(\omega RC)^2}}`,"Filtro RC pasa bajas; salida en C"],
+["U11","Alterna",r`g=\frac{1}{\sqrt{1+1/(\omega RC)^2}}`,"Filtro RC pasa altas; salida en R"],
+
+["U12","Materiales",r`\oint\vec B\cdot d\vec A=0`,"Ley de Gauss del magnetismo: no hay monopolos"],
+["U12","Materiales",r`\mu=\frac{e}{2m}L\qquad\mu_B=\frac{e\hbar}{2m}`,"Momento magnético orbital y magnetón de Bohr"],
+["U12","Materiales",r`\vec M=\frac{d\vec\mu}{dV}`,"Magnetización: momento magnético por unidad de volumen"],
+["U12","Materiales",r`\vec B=\mu_0(\vec H+\vec M)`,"Campo B dentro de un material"],
+["U12","Materiales",r`\vec M=\chi\vec H\qquad\mu_m=\mu_0(1+\chi)`,"Susceptibilidad y permeabilidad"],
+["U12","Materiales",r`\chi=\frac{\mu_0\,\mu M_s}{3k_BT}`,"Ley de Curie para paramagnéticos"],
+
+["U13","Maxwell",r`\nabla\cdot\vec E=\frac{\rho}{\varepsilon_0}\qquad\nabla\cdot\vec B=0`,"Leyes de Gauss en forma diferencial"],
+["U13","Maxwell",r`\nabla\times\vec E=-\frac{\partial\vec B}{\partial t}`,"Faraday en forma diferencial"],
+["U13","Maxwell",r`\nabla\times\vec B=\mu_0\vec J+\mu_0\varepsilon_0\frac{\partial\vec E}{\partial t}`,"Ampère–Maxwell en forma diferencial"],
+["U13","Maxwell",r`\frac{\partial^2E}{\partial x^2}=\frac{1}{c^2}\frac{\partial^2E}{\partial t^2}`,"Ecuación de onda"],
+["U13","Maxwell",r`c=\frac{1}{\sqrt{\varepsilon_0\mu_0}}\qquad E=cB`,"Velocidad de la luz y relación entre E y B"],
+["U13","Maxwell",r`u=\varepsilon_0E^2=\frac{B^2}{\mu_0}`,"Densidad de energía de una onda electromagnética"],
+["U13","Maxwell",r`\vec S=\frac{1}{\mu_0}\vec E\times\vec B\qquad S_m=\frac{E_m^2}{2\mu_0c}`,"Vector de Poynting e intensidad media"]
   ];
   var lista=document.getElementById("lista"), vacio=document.getElementById("vacio"),
       cuenta=document.getElementById("cuenta"), q=document.getElementById("q"),

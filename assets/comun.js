@@ -82,6 +82,13 @@
   window.CC={math:math,color:color,guardar:guardar,leer:leer};
 
   cabecera(); pie();
+  /* Las fórmulas cambian la altura de la página: se vuelve al ancla después de dibujarlas. */
+  var movido=false;
+  ["wheel","touchmove","keydown","pointerdown"].forEach(function(e){ window.addEventListener(e,function(){ movido=true; },{passive:true,once:true}); });
+  function alAncla(){
+    var d=location.hash.length>1&&document.getElementById(location.hash.slice(1));
+    if(d&&!movido&&/^(teoria|problemas)\.html$/.test(actual)) d.scrollIntoView({behavior:"instant",block:"start"});
+  }
   if(window.renderMathInElement) math();
-  else window.addEventListener("load",function(){ math(); });
+  window.addEventListener("load",function(){ math(); alAncla(); if(document.fonts) document.fonts.ready.then(alAncla); });
 })();

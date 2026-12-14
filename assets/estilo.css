@@ -15,6 +15,7 @@
   --sol:#c98a06;   --sol-sv:#fcf0d4;
   --lila:#7556d1;  --lila-sv:#ece6fb;
   --rosa:#cc4683;  --rosa-sv:#fbe3ee;
+  --cielo:#1286a8; --cielo-sv:#dbf1f7;
 
   --f-tit:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --f-txt:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
@@ -27,16 +28,24 @@
   --pri:#7aa2ff; --pri-sv:#1d2944; --menta:#4fd1ac; --menta-sv:#15302a;
   --coral:#ff8d73; --coral-sv:#3a211b; --sol:#f2c14e; --sol-sv:#352a12;
   --lila:#a993ff; --lila-sv:#272042; --rosa:#f281b3; --rosa-sv:#3a1e2c;
+  --cielo:#5cc6e4; --cielo-sv:#12303a;
   color-scheme:dark;
 }
 
-/* color por unidad: se asigna con la clase .c-u1 … .c-u6 */
+/* color por unidad: se asigna con la clase .c-u1 … .c-u13 */
 .c-u1{--u:var(--coral);--u-sv:var(--coral-sv)}
 .c-u2{--u:var(--pri);--u-sv:var(--pri-sv)}
 .c-u3{--u:var(--lila);--u-sv:var(--lila-sv)}
 .c-u4{--u:var(--menta);--u-sv:var(--menta-sv)}
 .c-u5{--u:var(--sol);--u-sv:var(--sol-sv)}
 .c-u6{--u:var(--rosa);--u-sv:var(--rosa-sv)}
+.c-u7{--u:var(--cielo);--u-sv:var(--cielo-sv)}
+.c-u8{--u:var(--coral);--u-sv:var(--coral-sv)}
+.c-u9{--u:var(--lila);--u-sv:var(--lila-sv)}
+.c-u10{--u:var(--pri);--u-sv:var(--pri-sv)}
+.c-u11{--u:var(--rosa);--u-sv:var(--rosa-sv)}
+.c-u12{--u:var(--sol);--u-sv:var(--sol-sv)}
+.c-u13{--u:var(--menta);--u-sv:var(--menta-sv)}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -193,3 +202,16 @@ select,input[type=number],input[type=search],input[type=text]{
 
 @keyframes sube{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Nada más ancho que la pantalla: las rejillas pueden encoger y las fórmulas largas se deslizan dentro de su caja. */
+.unidad,.demo,.paso,.pasos,.probs,.prob,.detalles,.explica,.sim,.panel,.lab,.cajas,.quiz{grid-template-columns:minmax(0,1fr)}
+.unidad>*,.demo>*,.pasos>*,.paso>*,.probs>*,.prob>*,.detalles>*,.sim>*,.panel>*,.lab>*,.cajas>*,.cuerpo>*,.lab-cab>*,.demo-cab>*{min-width:0}
+.det,.formula-grande{overflow-x:auto;overflow-y:hidden}
+@media (min-width:701px){
+  .detalles{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  .cajas{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+}
+@media (max-width:700px){
+  .explica p,.paso p,.nota,.prob>p,.sim-cab p,.lab p{overflow-x:auto;overflow-y:hidden}
+}
+.katex{position:relative}

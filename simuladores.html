@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Simuladores · Campo y Corriente</title>
-<meta name="description" content="Simuladores interactivos: campo eléctrico de cargas, ley de Gauss, condensadores y circuito RC.">
+<meta name="description" content="11 simuladores interactivos de Física II: campo eléctrico, Gauss, condensadores, RC, fuerza magnética, inducción, RL, RLC, corriente alterna, histéresis y ondas.">
 <script>try{var t=localStorage.getItem("cc-tema");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
@@ -14,6 +14,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script defer src="assets/comun.js"></script>
 <script defer src="assets/simuladores.js"></script>
+<script defer src="assets/simuladores2.js"></script>
 <style>
 .pestanas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .pestanas button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;
@@ -29,6 +30,7 @@
 .lienzo{position:relative}
 .lienzo canvas{display:block;width:100%;border-radius:14px;background:var(--bg2);touch-action:none}
 #cv-campo{aspect-ratio:3/2;cursor:grab}
+.lz32{aspect-ratio:3/2}.lz2{aspect-ratio:2/1}.lz3{aspect-ratio:3/1}
 #cv-gauss,#cv-cond{aspect-ratio:4/3}
 .graf{aspect-ratio:16/9}
 .lectura{position:absolute;left:10px;bottom:10px;background:color-mix(in srgb,var(--card) 90%,transparent);
@@ -71,6 +73,13 @@
       <button type="button" role="tab" class="c-u3" data-s="gauss" aria-controls="gauss"><i></i>Ley de Gauss</button>
       <button type="button" role="tab" class="c-u5" data-s="condensador" aria-controls="condensador"><i></i>Condensador</button>
       <button type="button" role="tab" class="c-u6" data-s="rc" aria-controls="rc"><i></i>Circuito RC</button>
+      <button type="button" role="tab" class="c-u7" data-s="magnetico" aria-controls="magnetico"><i></i>Fuerza magnética</button>
+      <button type="button" role="tab" class="c-u8" data-s="induccion" aria-controls="induccion"><i></i>Inducción</button>
+      <button type="button" role="tab" class="c-u9" data-s="rl" aria-controls="rl"><i></i>Circuito RL</button>
+      <button type="button" role="tab" class="c-u10" data-s="rlc" aria-controls="rlc"><i></i>Oscilaciones RLC</button>
+      <button type="button" role="tab" class="c-u11" data-s="alterna" aria-controls="alterna"><i></i>Corriente alterna</button>
+      <button type="button" role="tab" class="c-u12" data-s="histeresis" aria-controls="histeresis"><i></i>Histéresis</button>
+      <button type="button" role="tab" class="c-u13" data-s="onda" aria-controls="onda"><i></i>Onda EM</button>
     </div>
 
     <!-- ============ CAMPO ============ -->
@@ -214,6 +223,215 @@
           <p class="ayuda">La animación siempre dura lo mismo (5τ en 6 segundos), así puedes comparar formas.</p>
           <div class="reto"><b>Reto:</b> al terminar la carga, ¿qué fracción de la energía de la fuente quedó en el
             condensador? Cambia R y vuelve a probar.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tarjeta sim c-u7" id="magnetico" role="tabpanel" hidden>
+      <div class="sim-cab"><h2>Carga en un campo magnético</h2>
+        <p>Un ion entra con velocidad horizontal en un campo \(\vec B\) uniforme. Puedes añadir un campo eléctrico \(\vec E\) hacia abajo y buscar el equilibrio entre las dos fuerzas.</p></div>
+      <div class="sim-grid">
+        <div class="panel">
+          <div class="lienzo"><canvas id="cv-mag" class="lz32" role="img" aria-label="Trayectoria de una carga en un campo magnético"></canvas></div>
+          <div class="datos">
+            <div class="dato"><span>Radio r = mv/qB</span><b id="m-r"></b></div>
+            <div class="dato"><span>Periodo T</span><b id="m-t"></b></div>
+            <div class="dato"><span>Fuerza magnética</span><b id="m-f"></b></div>
+            <div class="dato"><span>Fuerza eléctrica</span><b id="m-fe"></b></div>
+            <div class="dato"><span>E/B (selector)</span><b id="m-sel"></b></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="campo"><span class="lbl">Signo de la carga (valor e)</span>
+            <div class="seg" id="m-q"><button type="button" data-q="1">Positiva</button><button type="button" data-q="-1">Negativa</button></div></div>
+          <div class="campo"><label for="m-b"><span>Campo B (negativo = sale de la hoja)</span> <output id="m-b-o"></output></label>
+            <input type="range" id="m-b" min="-0.5" max="0.5" step="0.01" value="0.1"></div>
+          <div class="campo"><label for="m-v"><span>Velocidad v</span> <output id="m-v-o"></output></label>
+            <input type="range" id="m-v" min="0.5" max="5" step="0.1" value="2"></div>
+          <div class="campo"><label for="m-m"><span>Masa del ion</span> <output id="m-m-o"></output></label>
+            <input type="range" id="m-m" min="1" max="8" step="1" value="2"></div>
+          <div class="campo"><label for="m-e"><span>Campo eléctrico E</span> <output id="m-e-o"></output></label>
+            <input type="range" id="m-e" min="0" max="60" step="1" value="0"></div>
+          <div class="fila"><button type="button" class="btn pri peq" id="m-play">Pausa</button><button type="button" class="btn sec peq" id="m-reset">Lanzar de nuevo</button></div>
+          <div class="reto"><b>Reto:</b> con \(B=0{,}10\) T y \(v=2\times10^5\) m/s, ¿qué campo \(E\) hace que el ion siga en línea recta? ¿Cambia si la carga es negativa?</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tarjeta sim c-u8" id="induccion" role="tabpanel" hidden>
+      <div class="sim-cab"><h2>Inducción electromagnética</h2>
+        <p>Mueve una barra sobre dos rieles o haz girar una espira. Fíjate en que la fem depende de cómo <b>cambia</b> el flujo, no de cuánto vale.</p></div>
+      <div class="sim-grid">
+        <div class="panel">
+          <div class="lienzo"><canvas id="cv-ind" class="lz2" role="img" aria-label="Barra sobre rieles o espira que gira en un campo magnético"></canvas></div>
+          <div class="lienzo"><canvas id="cv-ind-g" class="graf" role="img" aria-label="Gráfica del flujo y de la fem inducida en el tiempo"></canvas></div>
+          <div class="datos">
+            <div class="dato"><span>Flujo φ</span><b id="b-fl"></b></div>
+            <div class="dato"><span>fem inducida</span><b id="b-e"></b></div>
+            <div class="dato"><span>Corriente i</span><b id="b-i"></b></div>
+            <div class="dato"><span>Potencia en R</span><b id="b-p"></b></div>
+            <div class="dato"><span id="b-x-l">Fuerza que frena</span><b id="b-x"></b></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="campo"><span class="lbl">Montaje</span>
+            <div class="seg" id="b-modo"><button type="button" data-m="barra">Barra sobre rieles</button><button type="button" data-m="giro">Espira que gira</button></div></div>
+          <div class="campo"><label for="b-b"><span>Campo B</span> <output id="b-b-o"></output></label>
+            <input type="range" id="b-b" min="0" max="2" step="0.05" value="1"></div>
+          <div class="campo"><label for="b-l"><span id="b-l-l">Largo de la barra L</span> <output id="b-l-o"></output></label>
+            <input type="range" id="b-l" min="0.1" max="1" step="0.05" value="0.5"></div>
+          <div class="campo"><label for="b-r"><span>Resistencia R</span> <output id="b-r-o"></output></label>
+            <input type="range" id="b-r" min="1" max="20" step="1" value="5"></div>
+          <div class="campo" id="b-cv"><label for="b-v"><span>Velocidad v</span> <output id="b-v-o"></output></label>
+            <input type="range" id="b-v" min="0.5" max="5" step="0.1" value="2"></div>
+          <div class="campo" id="b-cf"><label for="b-f"><span>Frecuencia de giro</span> <output id="b-f-o"></output></label>
+            <input type="range" id="b-f" min="1" max="60" step="1" value="10"></div>
+          <div class="fila"><button type="button" class="btn pri peq" id="b-play">Pausa</button></div>
+          <div class="reto"><b>Reto:</b> en la espira que gira, ¿cuánto vale la fem justo cuando el flujo es máximo? Mira los dos puntos de la gráfica.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tarjeta sim c-u9" id="rl" role="tabpanel" hidden>
+      <div class="sim-cab"><h2>Circuito RL</h2>
+        <p>Conecta la bobina a la fuente y mira cómo crece la corriente. Luego quita la fuente y observa cómo la bobina intenta mantenerla.</p></div>
+      <div class="sim-grid">
+        <div class="panel">
+          <div class="lienzo"><canvas id="cv-rl" class="graf" role="img" aria-label="Gráfica de la corriente y el voltaje de la bobina"></canvas></div>
+          <div class="datos">
+            <div class="dato"><span>τ = L/R</span><b id="l-tau"></b></div>
+            <div class="dato"><span>Tiempo</span><b id="l-t"></b></div>
+            <div class="dato"><span>Corriente i</span><b id="l-i"></b></div>
+            <div class="dato"><span>Voltaje en L</span><b id="l-v"></b></div>
+          </div>
+          <div class="barras" id="l-barras"></div>
+        </div>
+        <div class="panel">
+          <div class="campo"><span class="lbl">Proceso</span>
+            <div class="seg" id="l-modo"><button type="button" data-m="con">Conectar la fuente</button><button type="button" data-m="des">Quitar la fuente</button></div></div>
+          <div class="campo"><label for="l-r"><span>Resistencia R</span> <output id="l-r-o"></output></label>
+            <input type="range" id="l-r" min="1" max="50" step="1" value="6"></div>
+          <div class="campo"><label for="l-l"><span>Inductancia L</span> <output id="l-l-o"></output></label>
+            <input type="range" id="l-l" min="1" max="200" step="1" value="30"></div>
+          <div class="campo"><label for="l-e"><span>fem ε</span> <output id="l-e-o"></output></label>
+            <input type="range" id="l-e" min="1" max="24" step="1" value="12"></div>
+          <div class="fila"><button type="button" class="btn pri peq" id="l-play">Iniciar</button><button type="button" class="btn sec peq" id="l-reset">Reiniciar</button></div>
+          <div class="reto"><b>Reto:</b> si duplicas \(R\), ¿la corriente llega antes o después a su valor final? ¿Y ese valor final, sube o baja?</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tarjeta sim c-u10" id="rlc" role="tabpanel" hidden>
+      <div class="sim-cab"><h2>Oscilaciones RLC</h2>
+        <p>Un condensador cargado a 12 V se descarga a través de una bobina y una resistencia. La energía salta de uno a otro mientras la resistencia la gasta.</p></div>
+      <div class="sim-grid">
+        <div class="panel">
+          <div class="lienzo"><canvas id="cv-rlc" class="graf" role="img" aria-label="Gráfica de la carga y la corriente de un circuito RLC"></canvas></div>
+          <div class="datos">
+            <div class="dato"><span>Régimen</span><b id="o-reg"></b></div>
+            <div class="dato"><span>R crítica</span><b id="o-rc"></b></div>
+            <div class="dato"><span>ω₀</span><b id="o-w0"></b></div>
+            <div class="dato"><span>ω real</span><b id="o-w"></b></div>
+            <div class="dato"><span>Tiempo</span><b id="o-t"></b></div>
+          </div>
+          <div class="barras" id="o-barras"></div>
+        </div>
+        <div class="panel">
+          <div class="campo"><label for="o-r"><span>Resistencia R</span> <output id="o-r-o"></output></label>
+            <input type="range" id="o-r" min="0" max="100" step="any" value="3"></div>
+          <div class="campo"><label for="o-l"><span>Inductancia L</span> <output id="o-l-o"></output></label>
+            <input type="range" id="o-l" min="1" max="50" step="0.5" value="8"></div>
+          <div class="campo"><label for="o-c"><span>Capacidad C</span> <output id="o-c-o"></output></label>
+            <input type="range" id="o-c" min="1" max="100" step="1" value="45"></div>
+          <div class="fila"><button type="button" class="btn pri peq" id="o-play">Iniciar</button><button type="button" class="btn sec peq" id="o-reset">Reiniciar</button></div>
+          <div class="fila"><button type="button" class="btn sec peq" id="o-ej">Ejemplo del S6P8</button><button type="button" class="btn sec peq" id="o-cri">Poner R crítica</button></div>
+          <div class="reto"><b>Reto:</b> con \(R=0\), ¿qué barra está llena cuando la carga cruza por cero? Predice y luego compruébalo.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tarjeta sim c-u11" id="alterna" role="tabpanel" hidden>
+      <div class="sim-cab"><h2>Corriente alterna: RLC en serie</h2>
+        <p>Una fuente de 100 V pico alimenta los tres elementos en serie. Cambia la frecuencia y busca la resonancia.</p></div>
+      <div class="sim-grid">
+        <div class="panel">
+          <div class="lienzo"><canvas id="cv-fas" class="lz2" role="img" aria-label="Diagrama de fasores de los voltajes"></canvas></div>
+          <div class="lienzo"><canvas id="cv-ond" class="graf" role="img" aria-label="Ondas de voltaje y corriente"></canvas></div>
+          <div class="lienzo"><canvas id="cv-res" class="graf" role="img" aria-label="Curva de resonancia"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="campo"><label for="a-r"><span>Resistencia R</span> <output id="a-r-o"></output></label>
+            <input type="range" id="a-r" min="0" max="3" step="any" value="1"></div>
+          <div class="campo"><label for="a-l"><span>Inductancia L</span> <output id="a-l-o"></output></label>
+            <input type="range" id="a-l" min="0" max="3" step="any" value="1.6"></div>
+          <div class="campo"><label for="a-c"><span>Capacidad C</span> <output id="a-c-o"></output></label>
+            <input type="range" id="a-c" min="-1" max="3" step="any" value="1.3"></div>
+          <div class="campo"><label for="a-f"><span>Frecuencia f</span> <output id="a-f-o"></output></label>
+            <input type="range" id="a-f" min="1" max="4" step="any" value="1.8"></div>
+          <div class="datos">
+            <div class="dato"><span>X_L</span><b id="a-xl"></b></div>
+            <div class="dato"><span>X_C</span><b id="a-xc"></b></div>
+            <div class="dato"><span>Impedancia Z</span><b id="a-z"></b></div>
+            <div class="dato"><span>Corriente I_M</span><b id="a-i"></b></div>
+            <div class="dato"><span>Desfase φ</span><b id="a-ph"></b></div>
+            <div class="dato"><span>Potencia media</span><b id="a-p"></b></div>
+            <div class="dato"><span>f de resonancia</span><b id="a-fr"></b></div>
+            <div class="dato"><span>Factor Q</span><b id="a-q0"></b></div>
+          </div>
+          <p class="ayuda" id="a-expl"></p>
+          <div class="fila"><button type="button" class="btn sec peq" id="a-ir">Ir a la resonancia</button><button type="button" class="btn sec peq" id="a-ej">Ejemplo S6P37</button><button type="button" class="btn sec peq" id="a-ej2">Ejemplo S6P5</button></div>
+          <div class="reto"><b>Reto:</b> en resonancia, ¿el voltaje de la bobina puede ser mayor que los 100 V de la fuente? Carga el S6P37 y ve a la resonancia.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tarjeta sim c-u12" id="histeresis" role="tabpanel" hidden>
+      <div class="sim-cab"><h2>Histéresis: el material con memoria</h2>
+        <p>Cambia el campo aplicado \(H\) y observa los dominios. Es un modelo cualitativo: muestra la forma del ciclo, no los valores de un material concreto.</p></div>
+      <div class="sim-grid">
+        <div class="panel">
+          <div class="lienzo"><canvas id="cv-dom" class="lz3" role="img" aria-label="Orientación de los dominios magnéticos"></canvas></div>
+          <div class="lienzo"><canvas id="cv-his" class="graf" role="img" aria-label="Ciclo de histéresis: magnetización contra campo aplicado"></canvas></div>
+        </div>
+        <div class="panel">
+          <div class="campo"><span class="lbl">Material</span>
+            <div class="seg" id="h-mat"><button type="button" data-m="duro">Duro (imán)</button><button type="button" data-m="blando">Blando (núcleo)</button><button type="button" data-m="para">Paramagnético</button></div></div>
+          <div class="campo"><label for="h-h"><span>Campo aplicado H (relativo)</span> <output id="h-h-o"></output></label>
+            <input type="range" id="h-h" min="-1" max="1" step="0.01" value="0"></div>
+          <div class="datos">
+            <div class="dato"><span>Magnetización M</span><b id="h-m"></b></div>
+          </div>
+          <p class="ayuda" id="h-expl"></p>
+          <div class="fila"><button type="button" class="btn pri peq" id="h-play">Iniciar</button><button type="button" class="btn sec peq" id="h-reset">Desmagnetizar</button></div>
+          <p class="ayuda">«Iniciar» sube y baja H solo, como lo haría una corriente alterna.</p>
+          <div class="reto"><b>Reto:</b> lleva H al máximo y regrésalo a cero. ¿Cuánto vale M? ¿Qué H hace falta para borrarla?</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tarjeta sim c-u13" id="onda" role="tabpanel" hidden>
+      <div class="sim-cab"><h2>Onda electromagnética</h2>
+        <p>Los campos \(\vec E\) y \(\vec B\) van en fase y son perpendiculares. Recorre el espectro, de la radio a los rayos gamma: cambia la frecuencia, pero la velocidad siempre es \(c\).</p></div>
+      <div class="sim-grid">
+        <div class="panel">
+          <div class="lienzo"><canvas id="cv-onda" class="lz2" role="img" aria-label="Onda electromagnética plana en movimiento"></canvas></div>
+          <div class="datos">
+            <div class="dato"><span>Tipo</span><b id="w-tipo"></b></div>
+            <div class="dato"><span>Longitud de onda λ</span><b id="w-l"></b></div>
+            <div class="dato"><span>Amplitud de B</span><b id="w-b"></b></div>
+            <div class="dato"><span>Intensidad media</span><b id="w-s"></b></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="campo"><label for="w-f"><span>Frecuencia f</span> <output id="w-f-o"></output></label>
+            <input type="range" id="w-f" min="5" max="20" step="0.01" value="8"></div>
+          <div class="campo"><label for="w-e"><span>Amplitud E</span> <output id="w-e-o"></output></label>
+            <input type="range" id="w-e" min="10" max="1000" step="10" value="300"></div>
+          <div class="campo"><span class="lbl">Ir a</span>
+            <div class="seg" id="w-pre"><button type="button" data-f="8">Radio FM</button><button type="button" data-f="9.39">Wi‑Fi</button><button type="button" data-f="14.74">Luz verde</button><button type="button" data-f="18">Rayos X</button></div></div>
+          <div class="fila"><button type="button" class="btn pri peq" id="w-play">Pausa</button></div>
+          <p class="ayuda">El dibujo no está a escala: entre la radio y los rayos gamma la longitud de onda cambia miles de millones de veces.</p>
+          <div class="reto"><b>Reto:</b> si duplicas la amplitud de E, ¿cuántas veces sube la intensidad de la onda?</div>
         </div>
       </div>
     </section>

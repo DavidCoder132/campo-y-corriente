@@ -68,7 +68,8 @@ details[open] summary{color:var(--ink)}
       <span class="ceja">Práctica</span>
       <h1>Problemas resueltos <span>y quiz</span></h1>
       <p class="lead">Lee el enunciado, intenta resolverlo y solo después abre el resultado. Si te atascas,
-        la solución paso a paso está justo debajo.</p>
+        la solución paso a paso está justo debajo. Los marcados «Extra» no vienen del cuaderno del curso:
+        son para practicar más.</p>
       <div class="acciones"><a class="btn pri" href="#quiz">Ir al quiz de conceptos →</a></div>
     </div>
   </section>
@@ -82,6 +83,13 @@ details[open] summary{color:var(--ink)}
         <button type="button" data-f="u4" aria-pressed="false">U4</button>
         <button type="button" data-f="u5" aria-pressed="false">U5</button>
         <button type="button" data-f="u6" aria-pressed="false">U6</button>
+        <button type="button" data-f="u7" aria-pressed="false">U7</button>
+        <button type="button" data-f="u8" aria-pressed="false">U8</button>
+        <button type="button" data-f="u9" aria-pressed="false">U9</button>
+        <button type="button" data-f="u10" aria-pressed="false">U10</button>
+        <button type="button" data-f="u11" aria-pressed="false">U11</button>
+        <button type="button" data-f="u12" aria-pressed="false">U12</button>
+        <button type="button" data-f="u13" aria-pressed="false">U13</button>
       </div>
       <button type="button" class="btn sec peq" id="abrir-todo">Abrir todas las soluciones</button>
     </div>
@@ -310,9 +318,298 @@ details[open] summary{color:var(--ink)}
     </div></section>
 
     <!-- QUIZ -->
+    <!-- U7 -->
+    <section class="grupo c-u7" id="u7"><h2><i>7</i>Campo magnético</h2><div class="probs">
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">ABP</span>
+        <h3>La feria escolar de física</h3></div>
+        <p>Una banda de hule horizontal, cargada negativamente por frotamiento, se mueve con velocidad \(u\). Al soltar sobre ella una esferita de espuma, también negativa, esta no sube en línea recta: se desvía. ¿Qué fuerza nueva aparece y hacia dónde apunta?</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">Una fuerza magnética \(\vec F_m=q\,\vec v\times\vec B\): la banda en movimiento es una corriente y crea \(\vec B\). Mientras la esferita sube, la desviación apunta en el mismo sentido en que avanza la banda.</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>Con la banda quieta solo hay campo eléctrico \(E=\sigma/2\varepsilon_0\): la repulsión es vertical.</li>
+            <li>Con la banda en movimiento hay una lámina de corriente \(K=\sigma u\), que crea \(B=\mu_0\sigma u/2\), horizontal y perpendicular a \(u\).</li>
+            <li>La esferita que sube con velocidad \(v\) siente \(F_m=qvB\), perpendicular a \(\vec v\) y a \(\vec B\): una fuerza horizontal.</li>
+            <li>Con carga negativa en la banda y en la esferita, el producto vectorial apunta en el sentido de \(u\).</li>
+            <li><b>Para pensar:</b> \(F_m/F_e=uv/c^2\), una fracción diminuta a velocidades cotidianas. En un montaje real, el aire que arrastra la banda desvía mucho más.</li></ol></div></details>
+        </div></article>
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">Extra</span>
+        <h3>Protón en un campo uniforme</h3></div>
+        <p>Un protón (\(m=1{,}67\times10^{-27}\) kg) entra con \(v=2\times10^6\) m/s perpendicular a un campo de 0,5 T. Halla el radio de su trayectoria y el tiempo de una vuelta.</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">\(r\approx4{,}2\) cm, \(T\approx0{,}13\ \mu\text{s}\)</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>La fuerza magnética es la centrípeta: \(qvB=mv^2/r\).</li>
+            <li>\(r=\dfrac{mv}{qB}=\dfrac{(1{,}67\times10^{-27})(2\times10^6)}{(1{,}6\times10^{-19})(0{,}5)}=4{,}2\times10^{-2}\) m.</li>
+            <li>\(T=\dfrac{2\pi r}{v}=\dfrac{2\pi m}{qB}=1{,}3\times10^{-7}\) s. No depende de la velocidad.</li>
+            <li>Compruébalo en el <a href='simuladores.html#magnetico'>simulador de fuerza magnética</a>.</li></ol></div></details>
+        </div></article>
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">Extra</span>
+        <h3>Dos cables paralelos</h3></div>
+        <p>Dos cables largos y paralelos, separados 5 cm, llevan 10 A y 15 A en el mismo sentido. ¿Qué fuerza por metro sienten y cómo es?</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">\(F/L=\dfrac{\mu_0I_1I_2}{2\pi d}=6\times10^{-4}\) N/m, de atracción.</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>El cable 1 crea \(B_1=\mu_0I_1/2\pi d=4\times10^{-5}\) T donde está el cable 2.</li>
+            <li>La fuerza sobre el cable 2 es \(F=I_2LB_1\), así que \(F/L=15\cdot4\times10^{-5}=6\times10^{-4}\) N/m.</li>
+            <li>Con la regla de la mano derecha, corrientes del mismo sentido se atraen; de sentido contrario se repelen.</li></ol></div></details>
+        </div></article>
+    </div></section>
+
+
+    <!-- U8 -->
+    <section class="grupo c-u8" id="u8"><h2><i>8</i>Ley de Faraday</h2><div class="probs">
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">S4P13</span>
+        <h3>Efecto Hall en una cinta de plata</h3></div>
+        <p>Una cinta de plata de 1 mm de espesor y 1,5 cm de ancho lleva 2,5 A en un campo de 1,25 T perpendicular a ella. El voltaje Hall es 0,334 µV. (a) Halla la densidad de portadores. (b) Compárala con la densidad de átomos (\(\rho=10{,}5\) g/cm³, \(M=107{,}9\) g/mol).</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">(a) \(N\approx5{,}9\times10^{28}\) portadores/m³<br>(b) \(5{,}9\times10^{28}\) átomos/m³: la plata aporta un electrón libre por átomo.</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>En equilibrio \(qvB=qV_H/a\), o sea \(V_H=avB\), con \(a\) el ancho.</li>
+            <li>De \(J=Nqv\) con \(A=ad\): \(v=\dfrac{I}{adNq}\), con \(d\) el espesor.</li>
+            <li>Juntando: \(N=\dfrac{IB}{dqV_H}=\dfrac{(2{,}5)(1{,}25)}{(10^{-3})(1{,}6\times10^{-19})(0{,}334\times10^{-6})}\).</li>
+            <li>(b) \(N=\dfrac{10{,}5}{107{,}9}(6{,}023\times10^{23})\) átomos/cm³ \(=5{,}9\times10^{22}\) cm⁻³ \(=5{,}9\times10^{28}\) m⁻³.</li>
+            <li><b>Importancia:</b> el efecto Hall revela el signo y la cantidad de portadores, y permite medir campos magnéticos.</li></ol></div></details>
+        </div></article>
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">S5P7</span>
+        <h3>Barra sobre rieles con batería</h3></div>
+        <p>Una barra de masa \(m\), largo \(L\) y resistencia \(R\) descansa sobre dos rieles sin resistencia, en un campo \(B\) perpendicular. Se conecta una batería \(\varepsilon\). Halla (a) la fuerza en función de \(v\) y (b) la velocidad límite.</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">(a) \(F=\dfrac{\varepsilon LB}{R}-\dfrac{L^2B^2}{R}\,v=m\dfrac{dv}{dt}\)<br>(b) \(v_{lim}=\dfrac{\varepsilon}{LB}\), con corriente final cero.</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>Al moverse, la barra induce una fem \(BLv\) opuesta a la batería: \(i=(\varepsilon-BLv)/R\).</li>
+            <li>La fuerza es \(F=iLB\); de ahí sale (a).</li>
+            <li>La ecuación \(\dfrac{dv}{dt}=\dfrac{\varepsilon LB}{mR}-\dfrac{L^2B^2}{mR}v\) tiene la misma forma que la carga de un RC.</li>
+            <li>Solución desde el reposo: \(v(t)=\dfrac{\varepsilon}{LB}\left(1-e^{-L^2B^2t/mR}\right)\).</li>
+            <li>Cuando \(t\to\infty\), \(v\to\varepsilon/LB\): la fem inducida iguala a la batería y la corriente se anula.</li></ol></div></details>
+        </div></article>
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">S5P9</span>
+        <h3>Bobina en un campo no uniforme</h3></div>
+        <p>Una bobina circular de radio \(R\) y \(N\) vueltas está en un campo perpendicular \(B=B_0\left(1-\dfrac{r}{2R}\right)\cos\omega t\). Halla la fem inducida.</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">\(\varepsilon(t)=\dfrac{2\pi}{3}NR^2B_0\,\omega\,\mathrm{sen}\,\omega t\)</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>Como \(B\) depende de \(r\), se usan anillos de área \(dA=2\pi r\,dr\).</li>
+            <li>\(\phi_B=2\pi B_0\cos\omega t\displaystyle\int_0^R\left(r-\frac{r^2}{2R}\right)dr=2\pi B_0\cos\omega t\left(\frac{R^2}{2}-\frac{R^2}{6}\right)\).</li>
+            <li>\(\phi_B=\dfrac{2\pi}{3}R^2B_0\cos\omega t\) por cada vuelta.</li>
+            <li>\(\varepsilon=-N\,d\phi_B/dt\). Si la bobina tiene resistencia \(\tilde R\), la corriente es \(\varepsilon/\tilde R\).</li></ol></div></details>
+        </div></article>
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">S5P17</span>
+        <h3>Varilla que gira</h3></div>
+        <p>Una varilla de cobre de largo \(L\) gira con velocidad angular \(\omega\) alrededor de un extremo, en un campo \(B\) perpendicular al plano de giro. Halla la diferencia de potencial entre sus extremos.</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">\(\Delta V=\tfrac12B\omega L^2\)</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>Un trocito \(dl\) a distancia \(l\) del eje se mueve con \(v=\omega l\).</li>
+            <li>Su fem es \(d\varepsilon=Bv\,dl=B\omega\,l\,dl\).</li>
+            <li>Se suma toda la varilla: \(\Delta V=\displaystyle\int_0^LB\omega\,l\,dl=\tfrac12B\omega L^2\).</li>
+            <li><b>Con Faraday:</b> en un tiempo \(dt\) la varilla barre un área \(\tfrac12L^2\omega\,dt\), así que \(d\phi/dt=\tfrac12B\omega L^2\). Da lo mismo.</li></ol></div></details>
+        </div></article>
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">S5P</span>
+        <h3>Espira que se aleja de un cable</h3></div>
+        <p>Una espira rectangular de resistencia \(R\), con lado \(b\) paralelo a un cable largo con corriente \(I\) y lado \(a\) perpendicular a él, se aleja con velocidad \(v\). En \(t=0\) su lado cercano está a \(r_0\). Halla la corriente inducida.</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">\(i(t)=\dfrac{\mu_0I\,abv}{2\pi R}\cdot\dfrac{1}{(r_0+vt)(r_0+a+vt)}\)</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>El campo del cable es \(B=\mu_0I/2\pi r\), y las tiras tienen área \(b\,dr\).</li>
+            <li>\(\phi_B=\dfrac{\mu_0Ib}{2\pi}\displaystyle\int_{r'}^{r'+a}\frac{dr}{r}=\frac{\mu_0Ib}{2\pi}\ln\frac{r'+a}{r'}\), con \(r'=r_0+vt\).</li>
+            <li>\(\varepsilon=-\dfrac{d\phi_B}{dr'}\,v=\dfrac{\mu_0Ib}{2\pi}\cdot\dfrac{a\,v}{r'(r'+a)}\), y luego \(i=\varepsilon/R\).</li>
+            <li>Por Lenz, la corriente intenta mantener el flujo que está bajando.</li></ol></div></details>
+        </div></article>
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">S5P28</span>
+        <h3>Barra inclinada cerca de un cable</h3></div>
+        <p>Una barra de largo \(L\) se mueve con velocidad \(v\) paralela a un cable con corriente \(I\). Forma un ángulo \(\theta\) con la perpendicular al cable y su extremo cercano está a distancia \(a\). Halla la fem entre sus extremos.</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">\(\Delta V=\dfrac{\mu_0Iv}{2\pi}\ln\left(1+\dfrac La\cos\theta\right)\)</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>Solo cuenta la parte de la barra perpendicular a \(\vec v\): \(dr=dl\cos\theta\).</li>
+            <li>En cada trocito, \(dV=vB\,dr=v\,\dfrac{\mu_0I}{2\pi r}\,dr\).</li>
+            <li>Se integra desde \(r=a\) hasta \(r=a+L\cos\theta\).</li>
+            <li>Comprobación: si \(\theta=90^\circ\), la barra queda paralela al cable y la fem es cero.</li></ol></div></details>
+        </div></article>
+    </div></section>
+
+
+    <!-- U9 -->
+    <section class="grupo c-u9" id="u9"><h2><i>9</i>Inductancia</h2><div class="probs">
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">S5P5</span>
+        <h3>Inductancia de un toroide</h3></div>
+        <p>Demuestra que un toroide de sección rectangular, con \(N\) vueltas, radios \(a\) y \(b\) y altura \(h\), tiene inductancia \(L=\mu_0N^2h\ln(b/a)/2\pi\).</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">\(L=\dfrac{\mu_0N^2h}{2\pi}\ln\dfrac ba\)</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>Ampère: \(B=\mu_0NI/2\pi r\) dentro del toroide.</li>
+            <li>Flujo por una vuelta: \(\phi_B=\displaystyle\int_a^bB\,h\,dr=\frac{\mu_0NIh}{2\pi}\ln\frac ba\).</li>
+            <li>\(L=N\phi_B/I\).</li>
+            <li>Desarrollo completo en la <a href='demostraciones.html#toroide'>demostración del toroide</a>.</li></ol></div></details>
+        </div></article>
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">Extra</span>
+        <h3>Arranque de un circuito RL</h3></div>
+        <p>Una batería de 12 V se conecta a una bobina de 30 mH en serie con 6 Ω. Halla la constante de tiempo, la corriente final, la corriente en \(t=\tau\) y la energía final de la bobina.</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">\(\tau=5\) ms, \(i_f=2\) A, \(i(\tau)=1{,}26\) A, \(U=60\) mJ</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>\(\tau=L/R=0{,}030/6=5\times10^{-3}\) s.</li>
+            <li>Al final la bobina es un cable: \(i_f=\varepsilon/R=2\) A.</li>
+            <li>\(i(\tau)=2(1-e^{-1})=1{,}26\) A.</li>
+            <li>\(U=\tfrac12Li_f^2=\tfrac12(0{,}030)(2)^2=0{,}060\) J.</li></ol></div></details>
+        </div></article>
+    </div></section>
+
+
+    <!-- U10 -->
+    <section class="grupo c-u10" id="u10"><h2><i>10</i>Oscilaciones electromagnéticas</h2><div class="probs">
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">S6P8</span>
+        <h3>Descarga de un condensador en un RLC</h3></div>
+        <p>Un condensador de 45 µF con carga \(Q\) se conecta a una bobina de 8 mH y una resistencia de 10 Ω. Halla la ecuación de \(q(t)\), su solución, y para qué resistencias cambia la forma de la curva.</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">\(q(t)=A\,e^{-625t}\,\mathrm{sen}(1545\,t+\varphi)\) (en SI): oscila y se apaga.<br>Deja de oscilar desde \(R_c=2\sqrt{L/C}\approx26{,}7\ \Omega\).</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>Malla: \(\ddot q+\dfrac RL\dot q+\dfrac1{LC}q=0\).</li>
+            <li>\(\omega_R=\dfrac{R}{2L}=\dfrac{10}{2(0{,}008)}=625\) s⁻¹, y \(\omega_0=\dfrac1{\sqrt{LC}}=1667\) rad/s.</li>
+            <li>Como \(\omega_R\lt\omega_0\), es subamortiguado: \(\omega=\sqrt{\omega_0^2-\omega_R^2}=1545\) rad/s.</li>
+            <li>Con \(q(0)=Q\) e \(i(0)=0\): \(A=Q\,\omega_0/\omega\approx1{,}08\,Q\) y \(\tan\varphi=\omega/\omega_R\).</li>
+            <li>Crítico si \(R=26{,}7\ \Omega\); sobreamortiguado si es mayor. Míralo en el <a href='simuladores.html#rlc'>simulador RLC</a>.</li></ol></div></details>
+        </div></article>
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">S6P28</span>
+        <h3>Dos ramas: una RL y otra RC</h3></div>
+        <p>Una batería de 48 V alimenta dos ramas en paralelo: \(R_1=25\ \Omega\) con \(L=8\) H, y \(R_2=5000\ \Omega\) con \(C=20\) µF. Se cierra el interruptor en \(t=0\). (a) Halla \(i_1\), \(i_2\) y \(q\). (b, c) Valores iniciales y finales. (d, e) ¿Cuándo son iguales y cuánto valen? (f) ¿Cuándo llega la corriente total a la mitad de su valor final?</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">(a) \(i_1=\dfrac{\varepsilon}{R_1}\left(1-e^{-R_1t/L}\right)\), \(i_2=\dfrac{\varepsilon}{R_2}e^{-t/R_2C}\), \(q=\varepsilon C\left(1-e^{-t/R_2C}\right)\)<br>(b) \(i_1=0\), \(i_2=9{,}6\) mA<br>(c) \(i_1=1{,}92\) A, \(i_2=0\)<br>(d) \(t_1\approx1{,}6\) ms<br>(e) \(\approx9{,}4\) mA<br>(f) \(t_2\approx0{,}22\) s</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>Cada rama está conectada directamente a la batería, así que son un RL y un RC independientes.</li>
+            <li>Constantes de tiempo: \(L/R_1=0{,}32\) s y \(R_2C=0{,}10\) s. «Tiempo grande» es mucho mayor que 0,32 s.</li>
+            <li>(d) Para \(t\) pequeño, \(e^{-x}\approx1-x\): \(\dfrac{t_1}{L}=\dfrac1{R_2}\left(1-\dfrac{t_1}{R_2C}\right)\), o sea \(t_1=\dfrac{1}{R_2/L+1/R_2C}=\dfrac1{635}\) s.</li>
+            <li>(f) La mitad de 1,92 A es 0,96 A. En ese momento \(i_2\) ya es casi nula: \(t_2\approx0{,}32\ln2=0{,}22\) s.</li>
+            <li><b>Nota:</b> en los apuntes figura 0,24 s porque se redondea la corriente final a 2 A.</li></ol></div></details>
+        </div></article>
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">S6P27</span>
+        <h3>Energía en un RLC subamortiguado</h3></div>
+        <p>En un RLC subamortiguado con carga inicial \(Q_0\): (a) halla la energía \(U=U_E+U_B\) en función del tiempo y (b) muestra cómo se relaciona \(dU/dt\) con la resistencia.</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">(a) \(U=\dfrac{Q_0^2}{2}e^{-Rt/L}\left[\dfrac1C+R\omega\,\mathrm{sen}\,\alpha\cos\alpha+\dfrac{R^2}{4L}\cos2\alpha\right]\), con \(\alpha=\omega t-\varphi\)<br>(b) \(\dfrac{dU}{dt}=-Ri^2\)</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>\(U=\dfrac{q^2}{2C}+\dfrac{L\dot q^2}{2}\), con \(q=Q_0e^{-Rt/2L}\cos\alpha\).</li>
+            <li>Al derivar: \(\dot q=-Q_0e^{-Rt/2L}\left[\dfrac{R}{2L}\cos\alpha+\omega\,\mathrm{sen}\,\alpha\right]\).</li>
+            <li>Se sustituye usando \(\omega^2=\dfrac1{LC}-\dfrac{R^2}{4L^2}\) y se agrupan los términos.</li>
+            <li>(b) \(\dfrac{dU}{dt}=\dot q\left(\dfrac qC+L\ddot q\right)\). Por la ecuación de la malla, el paréntesis vale \(-R\dot q\).</li>
+            <li>Entonces \(dU/dt=-R\dot q^2\): toda la energía que se pierde sale como calor.</li></ol></div></details>
+        </div></article>
+    </div></section>
+
+
+    <!-- U11 -->
+    <section class="grupo c-u11" id="u11"><h2><i>11</i>Corriente alterna</h2><div class="probs">
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">S6P5</span>
+        <h3>Resonancia y factor de calidad</h3></div>
+        <p>Un generador de frecuencia variable alimenta un RLC en serie con \(R=1\) kΩ, \(L=50\) mH y \(C=2{,}5\) µF. Halla (a) la frecuencia de resonancia, (b) el factor \(Q\) y (c) las frecuencias donde la potencia es la mitad de la máxima.</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">(a) \(\omega_{res}=2828\) rad/s, \(f=450\) Hz<br>(b) \(Q=0{,}14\)<br>(c) \(\omega_1=392\) rad/s (62 Hz) y \(\omega_2=20\,392\) rad/s (3,25 kHz)</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>\(\omega_{res}=1/\sqrt{LC}=1/\sqrt{(0{,}05)(2{,}5\times10^{-6})}\).</li>
+            <li>\(\Delta\omega=R/L=20\,000\) rad/s, así que \(Q=\omega_{res}/\Delta\omega=0{,}14\): un pico muy ancho.</li>
+            <li>Media potencia: \(\omega^2\pm\dfrac RL\omega-\omega_{res}^2=0\).</li>
+            <li>Raíces positivas: \(\omega_{1,2}=\dfrac{\mp R/L+\sqrt{(R/L)^2+4\omega_{res}^2}}{2}\).</li></ol></div></details>
+        </div></article>
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">S6P37</span>
+        <h3>RLC en serie completo</h3></div>
+        <p>En un RLC en serie, \(R=8\ \Omega\), \(L=40\) mH, \(C=20\) µF, voltaje pico 100 V y frecuencia \(200/\pi\) Hz. Halla (a) la impedancia, (b) la corriente, y los voltajes eficaces en (c) cada elemento, (d) R y C juntos, (e) C y L juntos.</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">(a) \(Z=109{,}3\ \Omega\)<br>(b) \(I_M=0{,}915\) A, \(I_{ef}=0{,}647\) A<br>(c) \(V_R=5{,}2\) V, \(V_C=80{,}9\) V, \(V_L=10{,}4\) V<br>(d) \(81{,}0\) V<br>(e) \(70{,}5\) V</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>\(\omega=2\pi f=400\) rad/s; \(X_C=1/\omega C=125\ \Omega\); \(X_L=\omega L=16\ \Omega\).</li>
+            <li>\(Z=\sqrt{8^2+(16-125)^2}=109{,}3\ \Omega\), \(I_M=100/109{,}3\).</li>
+            <li>Cada voltaje eficaz es \(I_{ef}\) por su oposición: \(8\), \(125\) y \(16\ \Omega\).</li>
+            <li>R y C: \(\sqrt{8^2+125^2}=125{,}3\ \Omega\). C y L: \(125-16=109\ \Omega\).</li>
+            <li><b>Nota:</b> en los apuntes salen valores apenas distintos (81,6 V, 71,1 V…) porque se redondea \(I_M\) a 0,92 A.</li></ol></div></details>
+        </div></article>
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">S6P25</span>
+        <h3>R en serie con L y C en paralelo</h3></div>
+        <p>Una fuente de 150 V pico y 60 Hz alimenta una resistencia de 10 Ω en serie con un conjunto en paralelo de 20 µF y 5 mH. Halla (a) la impedancia, (b) la corriente en \(R\), (c) la corriente en la bobina. (d) Si la señal se toma en \(R\), ¿es un filtro?</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">(a) \(Z\approx10{,}2\ \Omega\)<br>(b) \(I_M\approx14{,}7\) A<br>(c) \(I_L\approx14{,}9\) A<br>(d) Sí: un filtro <b>rechaza banda</b>, que bloquea \(f_0\approx503\) Hz.</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>\(X_C=132{,}6\ \Omega\) y \(X_L=1{,}885\ \Omega\). En paralelo: \(X_{LC}=\dfrac{X_LX_C}{X_C-X_L}=1{,}912\ \Omega\).</li>
+            <li>\(Z=\sqrt{R^2+X_{LC}^2}=10{,}18\ \Omega\), \(I_M=150/10{,}18=14{,}73\) A.</li>
+            <li>\(V_{LC}=I_MX_{LC}=28{,}2\) V, así que \(I_L=28{,}2/1{,}885=14{,}9\) A.</li>
+            <li>(d) \(g=\dfrac{|\omega^2-\omega_0^2|}{\sqrt{(\omega^2-\omega_0^2)^2+(\omega/RC)^2}}\): se anula en \(\omega_0=1/\sqrt{LC}=3162\) rad/s y tiende a 1 lejos de ahí.</li>
+            <li><b>Nota:</b> los apuntes dan \(I_L=15{,}7\) A porque restan dos números casi iguales ya redondeados. Se comprueba con \(I_L-I_C=14{,}9-0{,}2=14{,}7\) A.</li></ol></div></details>
+        </div></article>
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">S6P6</span>
+        <h3>Transformador para ajustar impedancias</h3></div>
+        <p>Un transformador ideal conecta un amplificador con un altavoz de impedancia \(Z\). Demuestra que el primario «ve» una impedancia \(Z_{ef}=(N_1/N_2)^2Z\).</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">\(I_1=\dfrac{\varepsilon}{(N_1/N_2)^2Z}\), por lo tanto \(Z_{ef}=\left(\dfrac{N_1}{N_2}\right)^2Z\)</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>Transformador ideal: \(V_2=\dfrac{N_2}{N_1}V_1\), con \(V_1=\varepsilon\).</li>
+            <li>En el secundario: \(I_2=\dfrac{V_2}{Z}=\dfrac{N_2}{N_1}\dfrac{\varepsilon}{Z}\).</li>
+            <li>Se conserva la potencia: \(V_1I_1=V_2I_2\), así que \(I_1=\dfrac{N_2}{N_1}I_2=\left(\dfrac{N_2}{N_1}\right)^2\dfrac{\varepsilon}{Z}\).</li>
+            <li>\(Z_{ef}=V_1/I_1=(N_1/N_2)^2Z\).</li>
+            <li>Ejemplo: para que 8 Ω se vean como 800 Ω hace falta \(N_1/N_2=10\).</li></ol></div></details>
+        </div></article>
+    </div></section>
+
+
+    <!-- U12 -->
+    <section class="grupo c-u12" id="u12"><h2><i>12</i>Propiedades magnéticas de la materia</h2><div class="probs">
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">Extra</span>
+        <h3>Momento magnético del electrón en órbita</h3></div>
+        <p>En el modelo de Bohr, el electrón del hidrógeno gira a \(r=0{,}53\times10^{-10}\) m con \(v=2{,}19\times10^6\) m/s. Halla la corriente equivalente y su momento magnético.</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">\(I\approx1{,}05\) mA, \(\mu\approx9{,}3\times10^{-24}\) J/T: un magnetón de Bohr.</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>Corriente: una carga \(e\) por vuelta, \(I=\dfrac eT=\dfrac{ev}{2\pi r}\).</li>
+            <li>\(\mu=IA=\dfrac{ev}{2\pi r}\,\pi r^2=\dfrac{evr}{2}\).</li>
+            <li>\(\mu=\tfrac12(1{,}602\times10^{-19})(2{,}19\times10^6)(0{,}53\times10^{-10})\).</li>
+            <li>Coincide con \(\mu_B=e\hbar/2m=9{,}27\times10^{-24}\) J/T porque en esa órbita \(L=\hbar\).</li></ol></div></details>
+        </div></article>
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">Extra</span>
+        <h3>Toroide con núcleo de hierro</h3></div>
+        <p>Un toroide tiene 1000 vueltas por metro y lleva 0,5 A. Su núcleo de hierro tiene permeabilidad relativa 2000 en esas condiciones. Halla \(H\), \(B\) y \(M\), y compara con el toroide vacío.</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">\(H=500\) A/m, \(B\approx1{,}26\) T, \(M\approx1{,}0\times10^6\) A/m. Vacío: \(B_0=0{,}63\) mT.</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>\(H=nI=1000\cdot0{,}5=500\) A/m: solo depende de la corriente.</li>
+            <li>\(B=\mu_r\mu_0H=2000\,(4\pi\times10^{-7})(500)=1{,}26\) T.</li>
+            <li>\(M=\chi H=(\mu_r-1)H\approx1{,}0\times10^6\) A/m.</li>
+            <li>El hierro multiplica el campo por 2000: por eso los transformadores llevan núcleo.</li></ol></div></details>
+        </div></article>
+    </div></section>
+
+
+    <!-- U13 -->
+    <section class="grupo c-u13" id="u13"><h2><i>13</i>Ecuaciones de Maxwell y ondas</h2><div class="probs">
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">Extra</span>
+        <h3>Onda de radio FM</h3></div>
+        <p>Una onda electromagnética plana de 100 MHz tiene amplitud \(E_m=300\) V/m. Halla su longitud de onda, \(\omega\), \(k\), la amplitud de \(B\) y la potencia media por metro cuadrado.</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">\(\lambda=3\) m, \(\omega=6{,}28\times10^8\) rad/s, \(k=2{,}09\) rad/m, \(B_m=1\ \mu\text{T}\), \(S_m\approx119\) W/m²</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>\(\lambda=c/f=3\times10^8/10^8=3\) m; \(k=2\pi/\lambda\); \(\omega=2\pi f\).</li>
+            <li>\(B_m=E_m/c=300/(3\times10^8)=10^{-6}\) T.</li>
+            <li>El vector de Poynting vale \(S=E^2/\mu_0c\); el promedio de \(\mathrm{sen}^2\) es ½.</li>
+            <li>\(S_m=\dfrac{E_m^2}{2\mu_0c}=\dfrac{9\times10^4}{754}\approx119\) W/m².</li></ol></div></details>
+        </div></article>
+      <article class="tarjeta prob"><div class="prob-cab"><span class="ref">Extra</span>
+        <h3>Corriente de desplazamiento en un condensador</h3></div>
+        <p>En un condensador de placas circulares de radio 5 cm, el campo eléctrico crece a \(10^{12}\) V/(m·s). Halla la corriente de desplazamiento y el campo magnético en el borde de las placas.</p>
+        <div class="detalles">
+          <details><summary>Resultado</summary><div class="det res">\(I_D\approx70\) mA, \(B\approx2{,}8\times10^{-7}\) T</div></details>
+          <details><summary>Solución paso a paso</summary><div class="det"><ol>
+            <li>\(I_D=\varepsilon_0\dfrac{d\phi_E}{dt}=\varepsilon_0\,\pi R^2\,\dfrac{dE}{dt}=(8{,}85\times10^{-12})(7{,}85\times10^{-3})(10^{12})\).</li>
+            <li>Ampère–Maxwell en un círculo de radio \(R\): \(B\,(2\pi R)=\mu_0I_D\).</li>
+            <li>\(B=\dfrac{\mu_0I_D}{2\pi R}=\dfrac{(2\times10^{-7})(0{,}0695)}{0{,}05}\).</li>
+            <li>Es el mismo campo que crearía un cable con 70 mA a 5 cm.</li></ol></div></details>
+        </div></article>
+    </div></section>
+
     <section class="seccion" id="quiz" style="scroll-margin-top:70px">
       <div class="sec-cab"><h2>Quiz de conceptos</h2>
-        <p>12 preguntas rápidas. Cada respuesta trae su explicación. <span id="mejor"></span></p></div>
+        <p>26 preguntas rápidas. Cada respuesta trae su explicación. <span id="mejor"></span></p></div>
+      <div class="seg" id="q-bloque" role="group" aria-label="Elegir temas del quiz" style="margin-bottom:14px">
+        <button type="button" data-b="e" aria-pressed="true">Electricidad (U1–U6)</button>
+        <button type="button" data-b="m" aria-pressed="false">Magnetismo y ondas (U7–U13)</button>
+        <button type="button" data-b="t" aria-pressed="false">Todo</button>
+      </div>
       <div class="tarjeta quiz" id="quiz-caja" aria-live="polite"></div>
     </section>
   </div>
@@ -337,6 +634,7 @@ document.addEventListener("DOMContentLoaded",function(){
   });
 
   /* ---- quiz ---- */
+  var NE=12;   /* las primeras 12 preguntas son de electricidad (U1–U6) */
   var P=[
     ["Si duplicas la distancia entre dos cargas, la fuerza entre ellas…",
      ["se reduce a la mitad","se reduce a la cuarta parte","se duplica","no cambia"],1,
@@ -373,20 +671,36 @@ document.addEventListener("DOMContentLoaded",function(){
      "\\(R=\\rho L/A\\): el largo dobla \\(R\\) y el área sube 4 veces. En total, \\(R\\) queda dividida entre 2."],
     ["Si duplicas la carga Q de una esfera uniforme sin cambiar su radio, la energía de armado…",
      ["se duplica","se cuadruplica","no cambia","se reduce a la mitad"],1,
-     "\\(U=3kQ^2/5R\\) va como \\(Q^2\\)."]
+     "\\(U=3kQ^2/5R\\) va como \\(Q^2\\)."],
+    /* ---- magnetismo y ondas (U7–U13) ---- */
+    ["Una carga está quieta dentro de un campo magnético uniforme. La fuerza magnética sobre ella es…", ["cero", "qB, en la dirección de B", "máxima", "qE"], 0, "\\(\\vec F=q\\,\\vec v\\times\\vec B\\): si \\(v=0\\), no hay fuerza magnética."],
+    ["Si te alejas de un hilo largo con corriente al doble de distancia, el campo B…", ["queda en la cuarta parte", "queda en la mitad", "no cambia", "se duplica"], 1, "\\(B=\\mu_0I/2\\pi r\\) va como \\(1/r\\), no como \\(1/r^2\\)."],
+    ["Una espira está en un campo magnético muy intenso pero constante, sin moverse. La fem inducida es…", ["muy grande", "cero", "proporcional a B", "depende de su resistencia"], 1, "Faraday pide que el flujo <b>cambie</b>: \\(\\varepsilon=-d\\phi_B/dt=0\\)."],
+    ["Acercas el polo norte de un imán a una espira cerrada. La espira…", ["atrae al imán", "lo repele", "no le hace nada", "lo repele solo si es de hierro"], 1, "Ley de Lenz: la corriente inducida se opone al aumento del flujo, así que frena al imán."],
+    ["Si duplicas el número de vueltas de un solenoide sin cambiar su largo ni su sección, su inductancia…", ["se duplica", "se cuadruplica", "no cambia", "queda en la mitad"], 1, "\\(L=\\mu_0N^2A/l\\): va como \\(N^2\\)."],
+    ["Justo al cerrar el interruptor de un circuito RL, la corriente vale…", ["ε/R", "cero", "el 63 % de ε/R", "infinito"], 1, "La bobina impide cambios bruscos: la corriente arranca en cero y crece con \\(\\tau=L/R\\)."],
+    ["En la analogía con el resorte, la inductancia L hace el papel de…", ["la constante k", "la masa", "el rozamiento", "la posición"], 1, "\\(L\\) se opone al cambio de corriente como la masa se opone al cambio de velocidad."],
+    ["En un circuito LC ideal, cuando el condensador queda descargado, la corriente es…", ["cero", "máxima", "la mitad de la máxima", "imposible de saber"], 1, "Toda la energía está en la bobina: \\(\\tfrac12Li^2\\) es máxima."],
+    ["En un circuito con solo un condensador y una fuente alterna, la corriente…", ["va en fase con el voltaje", "se adelanta 90°", "se atrasa 90°", "es cero"], 1, "\\(i=C\\,dv/dt\\): el condensador primero recibe corriente y después sube su voltaje."],
+    ["En un RLC en serie en resonancia, la impedancia es…", ["cero", "igual a R", "infinita", "X_L + X_C"], 1, "\\(X_L=X_C\\) se anulan entre sí y queda \\(Z=R\\), su valor mínimo."],
+    ["¿Qué material conserva parte de su magnetización al quitar el campo?", ["Diamagnético", "Paramagnético", "Ferromagnético", "Ninguno"], 2, "Es la remanencia del ciclo de histéresis, propia de los ferromagnéticos."],
+    ["El flujo magnético total a través de una superficie cerrada que rodea un polo de un imán es…", ["\\(\\mu_0I\\)", "cero", "positivo", "negativo"], 1, "\\(\\oint\\vec B\\cdot d\\vec A=0\\) siempre: las líneas de \\(\\vec B\\) son cerradas y no hay monopolos."],
+    ["¿Qué agregó Maxwell a la ley de Ampère?", ["Las corrientes de los imanes", "El aporte de un campo eléctrico que cambia", "El signo menos", "La resistencia del cable"], 1, "La corriente de desplazamiento \\(I_D=\\varepsilon_0\\,d\\phi_E/dt\\). Sin ella no habría ondas electromagnéticas."],
+    ["En una onda electromagnética en el vacío, E y B están…", ["en fase y perpendiculares", "en fase y paralelos", "desfasados 90°", "en sentidos opuestos"], 0, "Crecen y bajan a la vez, son perpendiculares entre sí y cumplen \\(E=cB\\)."]
   ];
-  var caja=document.getElementById("quiz-caja"), orden, i, puntos, LET="ABCD";
+  var caja=document.getElementById("quiz-caja"), orden, i, puntos, LET="ABCD", bloque="e", CLAVE={e:"cc-quiz",m:"cc-quiz-m",t:"cc-quiz-t"};
+  function lista(){ return P.map(function(_,k){ return k; }).filter(function(k){ return bloque==="t"||(k<NE)===(bloque==="e"); }); }
   function mejor(){
-    var m=CC.leer("cc-quiz"); document.getElementById("mejor").textContent=m?"Tu mejor resultado: "+m+" de "+P.length+".":"";
+    var m=CC.leer(CLAVE[bloque]); document.getElementById("mejor").textContent=m?"Tu mejor resultado: "+m+" de "+lista().length+".":"";
   }
   function empezar(){
-    orden=P.map(function(_,k){return k;}).sort(function(){return Math.random()-.5;});
+    orden=lista().sort(function(){return Math.random()-.5;});
     i=0; puntos=0; pregunta();
   }
   function pregunta(){
     var p=P[orden[i]], ops=p[1].map(function(o,k){ return [o,k]; }).sort(function(){ return Math.random()-.5; });
-    caja.innerHTML='<div class="q-top"><span>Pregunta '+(i+1)+' de '+P.length+'</span><span>Aciertos: '+puntos+'</span></div>'+
-      '<div class="q-barra"><i style="width:'+(100*i/P.length)+'%"></i></div>'+
+    caja.innerHTML='<div class="q-top"><span>Pregunta '+(i+1)+' de '+orden.length+'</span><span>Aciertos: '+puntos+'</span></div>'+
+      '<div class="q-barra"><i style="width:'+(100*i/orden.length)+'%"></i></div>'+
       '<p class="q-preg">'+p[0]+'</p><div class="q-ops">'+
       ops.map(function(o,pos){ return '<button type="button" data-k="'+o[1]+'"><b>'+LET[pos]+'</b><span>'+o[0]+'</span></button>'; }).join("")+
       '</div><div id="q-exp"></div>';
@@ -401,19 +715,23 @@ document.addEventListener("DOMContentLoaded",function(){
     });
     var ex=document.getElementById("q-exp");
     ex.innerHTML='<p class="nota '+(ok?'idea':'alerta')+'"><b>'+(ok?'¡Correcto!':'Casi.')+'</b> '+p[3]+'</p>'+
-      '<div class="acciones" style="margin-top:14px"><button type="button" class="btn pri" id="q-sig">'+(i<P.length-1?'Siguiente →':'Ver resultado')+'</button></div>';
+      '<div class="acciones" style="margin-top:14px"><button type="button" class="btn pri" id="q-sig">'+(i<orden.length-1?'Siguiente →':'Ver resultado')+'</button></div>';
     CC.math(ex);
     var s=document.getElementById("q-sig"); s.focus();
-    s.addEventListener("click",function(){ i++; if(i<P.length) pregunta(); else fin(); });
+    s.addEventListener("click",function(){ i++; if(i<orden.length) pregunta(); else fin(); });
   }
   function fin(){
-    var m=+(CC.leer("cc-quiz")||0); if(puntos>m) CC.guardar("cc-quiz",String(puntos)); mejor();
-    var msg=puntos===P.length?"¡Perfecto! Dominas los conceptos.":puntos>=9?"¡Muy bien! Repasa las que fallaste.":puntos>=6?"Vas bien. Vuelve a la teoría de los temas que fallaste.":"Toca repasar: empieza por la página de teoría.";
-    caja.innerHTML='<div class="q-fin"><span class="chip-u c-u4">Resultado</span><div class="gran">'+puntos+' / '+P.length+'</div>'+
+    var n=orden.length, m=+(CC.leer(CLAVE[bloque])||0); if(puntos>m) CC.guardar(CLAVE[bloque],String(puntos)); mejor();
+    var msg=puntos===n?"¡Perfecto! Dominas los conceptos.":puntos>=.75*n?"¡Muy bien! Repasa las que fallaste.":puntos>=.5*n?"Vas bien. Vuelve a la teoría de los temas que fallaste.":"Toca repasar: empieza por la página de teoría.";
+    caja.innerHTML='<div class="q-fin"><span class="chip-u c-u4">Resultado</span><div class="gran">'+puntos+' / '+n+'</div>'+
       '<p>'+msg+'</p><div class="acciones"><button type="button" class="btn pri" id="q-otra">Intentar de nuevo</button>'+
       '<a class="btn sec" href="teoria.html">Ir a la teoría</a></div></div>';
     document.getElementById("q-otra").addEventListener("click",empezar);
   }
+  var bq=[].slice.call(document.querySelectorAll("#q-bloque button"));
+  bq.forEach(function(b){ b.addEventListener("click",function(){
+    bloque=b.dataset.b; bq.forEach(function(x){ x.setAttribute("aria-pressed",String(x===b)); }); mejor(); empezar();
+  }); });
   mejor(); empezar();
 });
 </script>
