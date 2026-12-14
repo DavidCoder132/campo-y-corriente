@@ -1,4 +1,4 @@
-# Campo y Corriente
+# Física II
 
 Guía de estudio de Física II (electricidad, magnetismo y ondas electromagnéticas), publicada con GitHub Pages.
 

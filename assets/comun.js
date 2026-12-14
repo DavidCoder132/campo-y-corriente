@@ -33,7 +33,7 @@
     h.className="top";
     h.innerHTML='<div class="env top-in">'+
       '<a class="marca" href="index.html"><span class="marca-logo">'+LOGO+'</span>'+
-      '<span><b>Campo y Corriente</b><small>Física II · Electromagnetismo</small></span></a>'+
+      '<span><b>Física II</b><small>Electricidad, magnetismo y ondas</small></span></a>'+
       '<nav class="nav" id="nav" aria-label="Principal">'+links+'</nav>'+
       '<button class="icon-btn" id="tema" type="button" aria-label="Cambiar tema claro u oscuro"></button>'+
       '<button class="icon-btn menu-btn" id="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">'+ICO_MENU+'</button>'+
@@ -60,7 +60,7 @@
     var f=document.getElementById("pie"); if(!f) return;
     f.className="pie";
     f.innerHTML='<div class="env pie-in">'+
-      '<span><b>Campo y Corriente</b> · guía de estudio de Física II · Alumno: <b>David Gustavo Vargas Espinoza</b></span>'+
+      '<span><b>Física II</b> · guía de estudio · Alumno: <b>David Gustavo Vargas Espinoza</b></span>'+
       '<span><a href="formulario.html">Formulario</a> · <a href="simuladores.html">Simuladores</a> · '+
       '<a href="https://github.com/DavidCoder132/campo-y-corriente">Código en GitHub</a></span></div>';
   }
